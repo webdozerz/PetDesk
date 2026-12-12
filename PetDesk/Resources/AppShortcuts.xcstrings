@@ -1,0 +1,39 @@
+{
+  "sourceLanguage": "ru",
+  "strings": {
+    "Позвать питомца в ${applicationName}": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Call the pet in ${applicationName}"
+          }
+        }
+      }
+    },
+    "Порадовать питомца в ${applicationName}": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheer up the pet in ${applicationName}"
+          }
+        }
+      }
+    },
+    "Сказать питомцу в ${applicationName}": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tell the pet in ${applicationName}"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

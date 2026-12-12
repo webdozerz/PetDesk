@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>com.apple.security.app-sandbox</key><true/>
+    <!-- Only to see whether a camera is busy (call mode); the app never opens a camera. -->
+    <key>com.apple.security.device.camera</key><true/>
+    <!-- Calendar: the pet reminds you of a meeting 5 minutes ahead. -->
+    <key>com.apple.security.personal-information.calendars</key><true/>
+    <!-- File shelf: keep access to files dropped on the pet across restarts. -->
+    <key>com.apple.security.files.user-selected.read-only</key><true/>
+    <key>com.apple.security.files.bookmarks.app-scope</key><true/>
+</dict>
+</plist>

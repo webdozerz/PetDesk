@@ -1,0 +1,287 @@
+import AppKit
+
+/// Offline rendering of the pets:
+/// - `PetDesk --preview out.png` — every pet in every state in one image (for checking the art).
+/// - `PetDesk --export-sprites dir` — transparent PNG per pet and state, plus one sheet per pet.
+enum PreviewRenderer {
+    static var states: [(name: String, pose: Pose)] {
+        var list: [(String, Pose)] = [("idle", Pose())]
+        var p = Pose(); p.look = CGPoint(x: -1, y: 0.3); list.append(("look_left", p))
+        p = Pose(); p.look = CGPoint(x: 1, y: 0.3); list.append(("look_right", p))
+        p = Pose(); p.blink = 0.85; list.append(("blink", p))
+        p = Pose(); p.leftPaw = 1; p.look = CGPoint(x: -0.3, y: 0.9); list.append(("typing_left", p))
+        p = Pose(); p.rightPaw = 1; p.look = CGPoint(x: 0.3, y: 0.9); list.append(("typing_right", p))
+        p = Pose(); p.cover = 1; list.append(("password", p))
+        p = Pose(); p.sleep = 1; p.time = 0.4; list.append(("sleep", p))
+        p = Pose(); p.happy = 1; p.hearts = [(64, 0.2), (98, 0.55)]; list.append(("petted", p))
+        return list
+    }
+
+    static func render(to path: String) {
+        let pets = PetLibrary.loadAll()
+        let list = states
+        let scale: CGFloat = 2
+        let cell = CGSize(width: PetRenderer.canvas.width * scale, height: PetRenderer.canvas.height * scale)
+        let size = CGSize(width: cell.width * CGFloat(list.count), height: cell.height * CGFloat(pets.count))
+        let png = image(size: size) { cg in
+            for (row, pet) in pets.enumerated() {
+                for (col, state) in list.enumerated() {
+                    let origin = CGPoint(x: CGFloat(col) * cell.width, y: CGFloat(row) * cell.height)
+                    // alternating background so both dark and light pets are visible
+                    ((row + col) % 2 == 0 ? NSColor(white: 0.86, alpha: 1) : NSColor(white: 0.55, alpha: 1)).setFill()
+                    CGRect(origin: origin, size: cell).fill()
+                    cg.saveGState()
+                    cg.translateBy(x: origin.x, y: origin.y)
+                    cg.scaleBy(x: scale, y: scale)
+                    PetRenderer.draw(pet, pose: state.pose)
+                    cg.restoreGState()
+                    (state.name as NSString).draw(at: CGPoint(x: origin.x + 6, y: origin.y + 4),
+                                                  withAttributes: [.font: NSFont.systemFont(ofSize: 14), .foregroundColor: NSColor.black])
+                }
+            }
+        }
+        try? png?.write(to: URL(fileURLWithPath: path))
+    }
+
+    /// `PetDesk --preview-stages out.png` — every pet as a baby, a teen and a grown-up, side by side.
+    static func renderStages(to path: String) {
+        let pets = PetLibrary.loadAll()
+        let stages: [PetLife.Stage] = [.baby, .teen, .adult]
+        let scale: CGFloat = 2
+        let cell = CGSize(width: PetRenderer.stage.width * scale, height: PetRenderer.stage.height * scale)
+        let png = image(size: CGSize(width: cell.width * CGFloat(stages.count), height: cell.height * CGFloat(pets.count))) { cg in
+            for (row, pet) in pets.enumerated() {
+                for (col, stage) in stages.enumerated() {
+                    let origin = CGPoint(x: CGFloat(col) * cell.width, y: CGFloat(row) * cell.height)
+                    ((row + col) % 2 == 0 ? NSColor(white: 0.86, alpha: 1) : NSColor(hex: "#3A4A63")).setFill()
+                    CGRect(origin: origin, size: cell).fill()
+                    let brain = PetBrain()
+                    brain.vitals = Vitals(stage: stage)
+                    let pose = brain.pose(pointer: CGPoint(x: 0, y: -40), systemIdle: 0)
+                    cg.saveGState()
+                    cg.translateBy(x: origin.x, y: origin.y)
+                    cg.scaleBy(x: scale, y: scale)
+                    cg.translateBy(x: PetRenderer.margin.side, y: PetRenderer.margin.top)
+                    PetRenderer.drawScene(pet, pose: pose)
+                    if let hat = Optional(Season.Hat.santa), row == 0 {
+                        // The first row also checks that a hat still sits on a bigger baby head.
+                        cg.saveGState()
+                        cg.translateBy(x: PetRenderer.canvas.width / 2, y: PetRenderer.canvas.height)
+                        cg.scaleBy(x: pose.growth, y: pose.growth)
+                        cg.translateBy(x: -PetRenderer.canvas.width / 2, y: -PetRenderer.canvas.height)
+                        HatRenderer.draw(hat, top: PetRenderer.headTop(pet, pose: pose), time: 0)
+                        cg.restoreGState()
+                    }
+                    cg.restoreGState()
+                    (stage.title as NSString).draw(at: CGPoint(x: origin.x + 6, y: origin.y + cell.height - 20),
+                                                   withAttributes: [.font: NSFont.systemFont(ofSize: 13, weight: .semibold),
+                                                                    .foregroundColor: NSColor(hex: "#E0457B")])
+                }
+            }
+        }
+        try? png?.write(to: URL(fileURLWithPath: path))
+    }
+
+    /// `PetDesk --preview-effects out.png [pet-id]` — the reactions, played on a simulated clock.
+    static func renderEffects(to path: String, petId: String? = nil) {
+        let pets = PetLibrary.loadAll()
+        let pet = pets.first { $0.id == petId } ?? pets[0]
+        let scenes = effectScenes()
+        let scale: CGFloat = 2, cols = 4
+        let cell = CGSize(width: PetRenderer.stage.width * scale, height: PetRenderer.stage.height * scale)
+        let rows = (scenes.count + cols - 1) / cols
+        let png = image(size: CGSize(width: cell.width * CGFloat(cols), height: cell.height * CGFloat(rows))) { cg in
+            for (i, scene) in scenes.enumerated() {
+                let origin = CGPoint(x: CGFloat(i % cols) * cell.width, y: CGFloat(i / cols) * cell.height)
+                ((i / cols + i % cols) % 2 == 0 ? NSColor(white: 0.86, alpha: 1) : NSColor(hex: "#3A4A63")).setFill()
+                CGRect(origin: origin, size: cell).fill()
+                cg.saveGState()
+                cg.translateBy(x: origin.x, y: origin.y)
+                cg.scaleBy(x: scale, y: scale)
+                cg.translateBy(x: PetRenderer.margin.side, y: PetRenderer.margin.top)
+                PetRenderer.drawScene(pet, pose: scene.pose)
+                cg.restoreGState()
+                (scene.name as NSString).draw(at: CGPoint(x: origin.x + 6, y: origin.y + cell.height - 20),
+                                              withAttributes: [.font: NSFont.systemFont(ofSize: 13, weight: .semibold),
+                                                               .foregroundColor: NSColor(hex: "#E0457B")])
+            }
+        }
+        try? png?.write(to: URL(fileURLWithPath: path))
+    }
+
+    private final class FakeClock { var t = ProcessInfo.processInfo.systemUptime }
+
+    private static func effectScenes() -> [(name: String, pose: Pose)] {
+        var out: [(String, Pose)] = []
+        func scene(_ name: String, _ play: (PetBrain, (Double, Double?) -> Pose) -> Pose) {
+            let clock = FakeClock()
+            let brain = PetBrain()
+            brain.clock = { clock.t }
+            brain.resetClock()
+            brain.bestCombo = 0
+            // Runs frames at 30 fps for `seconds`, pressing a key every `keyEvery` seconds.
+            var left = false
+            let advance: (Double, Double?) -> Pose = { seconds, keyEvery in
+                var pose = Pose()
+                var nextKey = clock.t
+                let end = clock.t + seconds
+                while clock.t < end {
+                    if let keyEvery, clock.t >= nextKey { left.toggle(); brain.keyPressed(leftHand: left); nextKey += keyEvery }
+                    pose = brain.pose(pointer: .zero, systemIdle: 0)
+                    clock.t += 1.0 / 30
+                }
+                return pose
+            }
+            out.append((name, play(brain, advance)))
+        }
+        scene("в ударе ×120") { _, run in run(11, 0.09) }
+        scene("×100!") { _, run in run(9.05, 0.09) }
+        scene("фух + рекорд") { _, run in _ = run(14, 0.09); return run(2.6, nil) }
+        scene("частые клики") { b, run in
+            for _ in 0..<5 { b.mouseClicked(); _ = run(0.14, nil) }
+            return run(0.05, nil)
+        }
+        scene("бип по питомцу") { b, run in b.booped(); return run(0.12, nil) }
+        scene("проснулся") { b, run in b.dozeOff(); _ = run(2, nil); b.wakeUp(); return run(1.7, nil) }
+        scene("зарядка") { b, run in
+            b.powerChanged(.init(level: 0.4, onAC: false)); _ = run(0.5, nil)
+            b.powerChanged(.init(level: 0.4, onAC: true)); return run(0.22, nil)
+        }
+        scene("батарея 8% + жарко") { b, run in
+            b.powerChanged(.init(level: 0.08, onAC: false)); b.hot = true
+            _ = run(2.0, nil); return run(0.35, nil)
+        }
+        scene("агент работает") { b, run in
+            b.agentUpdate(.init(id: "a", source: "claude", state: .working)); return run(1.3, nil)
+        }
+        scene("агент ждёт") { b, run in
+            b.agentUpdate(.init(id: "a", source: "claude", state: .waiting)); return run(0.55, nil)
+        }
+        scene("агент готов") { b, run in
+            b.agentUpdate(.init(id: "a", source: "claude", state: .working)); _ = run(0.5, nil)
+            b.agentUpdate(.init(id: "a", source: "claude", state: .done)); return run(0.35, nil)
+        }
+        scene("2 агента работают") { b, run in
+            b.agentUpdate(.init(id: "a", source: "claude", state: .working))
+            b.agentUpdate(.init(id: "b", source: "codex", state: .working)); return run(1.0, nil)
+        }
+        scene("команда ok") { b, run in
+            b.taskFinished(.init(ok: true, name: "npm", seconds: 42)); return run(0.3, nil)
+        }
+        scene("команда упала") { b, run in
+            b.taskFinished(.init(ok: false, name: "cargo", seconds: 95)); return run(0.6, nil)
+        }
+        scene("малыш, устал") { b, run in
+            b.vitals = Vitals(stage: .baby, mood: 0.5, energy: 0.05); return run(4, nil)
+        }
+        scene("подросток, грустит") { b, run in
+            b.vitals = Vitals(stage: .teen, mood: 0.2, energy: 0.8); return run(1, nil)
+        }
+        scene("вырос: сияющий") { b, run in
+            b.vitals = Vitals(stage: .adult, form: .shining, mood: 0.9); b.grewUp(to: .adult); return run(0.5, nil)
+        }
+        scene("взрослый: ночной") { b, run in
+            b.vitals = Vitals(stage: .adult, form: .night); return run(1.3, nil)
+        }
+        scene("злые клики") { b, run in
+            for _ in 0..<15 { b.mouseClicked(); _ = run(0.1, nil) }
+            return run(0.1, nil)
+        }
+        scene("перерыв?") { b, run in
+            b.vitals = Vitals(stage: .adult, energy: 0.3, workStreak: 80 * 60)
+            _ = run(0.2, nil); return run(0.8, nil)
+        }
+        scene("тащат файл") { b, run in b.shelfHover = true; return run(0.5, nil) }
+        scene("поймал файл") { b, run in
+            b.shelf = (icon: NSWorkspace.shared.icon(for: .pdf), count: 3); b.shelfReceived(3); return run(0.15, nil)
+        }
+        scene("держит файл, малыш") { b, run in
+            b.vitals = Vitals(stage: .baby); b.shelf = (icon: NSWorkspace.shared.icon(for: .zip), count: 1); return run(1, nil)
+        }
+        scene("скажи: короткое") { b, run in b.say("Привет! 👋"); return run(0.6, nil) }
+        scene("скажи: длинное") { b, run in
+            b.say("Через 5 минут созвон с командой, не забудь налить чай"); return run(0.6, nil)
+        }
+        scene("танец") { b, run in b.react(.dance); return run(1.1, nil) }
+        scene("любовь") { b, run in b.react(.love); return run(0.9, nil) }
+        scene("встреча через 5 мин") { b, run in
+            b.meeting = ("Дейли команды PetDesk", Date().addingTimeInterval(4 * 60 + 30), true); return run(0.6, nil)
+        }
+        scene("встреча сейчас") { b, run in
+            b.meeting = ("Созвон с дизайнером по иконкам", Date().addingTimeInterval(-20), false); return run(1, nil)
+        }
+        scene("музыка: влево") { b, run in b.musicPlaying = true; return run(4.25, nil) }
+        scene("музыка: вправо") { b, run in b.musicPlaying = true; return run(4.75, nil) }
+        scene("поток") { b, run in b.inFlow = true; return run(6, 0.6) }
+        scene("конец потока") { b, run in b.flowEnded(after: 42 * 60); return run(0.4, nil) }
+        scene("взрослый: агент думает") { b, run in
+            b.agentUpdate(.init(id: "a", source: "claude", state: .working)); return run(1.0, nil) }
+        scene("малыш: агент думает") { b, run in
+            b.vitals = Vitals(stage: .baby); b.agentUpdate(.init(id: "a", source: "claude", state: .working)); return run(1.0, nil) }
+        scene("подросток: говорит") { b, run in b.vitals = Vitals(stage: .teen); b.say("Привет!"); return run(0.5, nil) }
+        scene("малыш: тсс, ×4") { b, run in
+            b.vitals = Vitals(stage: .baby); b.onCall = true; _ = run(1.2, nil); b.onCall = false
+            for _ in 0..<3 { b.copied(); _ = run(0.8, nil) }; b.copied(); return run(0.3, nil) }
+        scene("копирование: летит") { b, run in b.copied(); return run(0.25, nil) }
+        scene("копирование: поймал") { b, run in b.copied(); return run(0.62, nil) }
+        scene("копирование ×4") { b, run in for _ in 0..<3 { b.copied(); _ = run(0.8, nil) }; b.copied(); return run(0.3, nil) }
+        scene("зима") { b, run in b.season = .winter; return run(2, nil) }
+        scene("новогодняя ночь") { b, run in b.season = .newYearNight; return run(2.5, nil) }
+        scene("хэллоуин") { b, run in b.season = .halloween; return run(1.3, nil) }
+        scene("валентин") { b, run in b.season = .valentine; return run(3, nil) }
+        scene("день рождения") { b, run in b.season = .birthday(years: 1); b.say("Мне сегодня год!"); return run(0.5, nil) }
+        scene("зима, малыш спит") { b, run in b.season = .winter; b.vitals = Vitals(stage: .baby); b.react(.sleep); return run(3, nil) }
+        scene("подарок") { b, run in b.gift = true; return run(0.2, nil) }
+        scene("подарок открыт") { b, run in b.gift = true; b.openGift(.glow); return run(0.4, nil) }
+        scene("созвон") { b, run in b.onCall = true; return run(1.0, nil) }
+        scene("созвон + печать") { b, run in b.onCall = true; b.mouseClicked(); return run(3, 0.09) }
+        return out
+    }
+
+    static func exportSprites(to dir: String, scale: CGFloat = 4) {
+        let root = URL(fileURLWithPath: dir, isDirectory: true)
+        let cell = CGSize(width: PetRenderer.canvas.width * scale, height: PetRenderer.canvas.height * scale)
+        let list = states
+        for pet in PetLibrary.builtIn {
+            let folder = root.appendingPathComponent(pet.id, isDirectory: true)
+            try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            for state in list {
+                let png = image(size: cell) { cg in drawPet(pet, state.pose, cg: cg, at: .zero, scale: scale) }
+                try? png?.write(to: folder.appendingPathComponent("\(state.name).png"))
+            }
+            // One horizontal sheet, states in the order above.
+            let sheet = image(size: CGSize(width: cell.width * CGFloat(list.count), height: cell.height)) { cg in
+                for (i, state) in list.enumerated() {
+                    drawPet(pet, state.pose, cg: cg, at: CGPoint(x: CGFloat(i) * cell.width, y: 0), scale: scale)
+                }
+            }
+            try? sheet?.write(to: root.appendingPathComponent("\(pet.id)_sheet.png"))
+        }
+    }
+
+    // MARK: - Helpers
+
+    private static func drawPet(_ pet: PetSpec, _ pose: Pose, cg: CGContext, at origin: CGPoint, scale: CGFloat) {
+        cg.saveGState()
+        cg.translateBy(x: origin.x, y: origin.y)
+        cg.scaleBy(x: scale, y: scale)
+        PetRenderer.draw(pet, pose: pose)
+        cg.restoreGState()
+    }
+
+    /// Renders into a transparent bitmap with a flipped (top-left origin) context and returns PNG data.
+    private static func image(size: CGSize, _ draw: (CGContext) -> Void) -> Data? {
+        guard let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(size.width), pixelsHigh: Int(size.height),
+                                         bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
+                                         colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0),
+              let base = NSGraphicsContext(bitmapImageRep: rep) else { return nil }
+        let cg = base.cgContext
+        cg.translateBy(x: 0, y: size.height)
+        cg.scaleBy(x: 1, y: -1)
+        NSGraphicsContext.saveGraphicsState()
+        NSGraphicsContext.current = NSGraphicsContext(cgContext: cg, flipped: true)
+        draw(cg)
+        NSGraphicsContext.restoreGraphicsState()
+        return rep.representation(using: .png, properties: [:])
+    }
+}

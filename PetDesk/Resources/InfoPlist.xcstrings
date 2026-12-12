@@ -1,0 +1,40 @@
+{
+  "sourceLanguage": "ru",
+  "strings": {
+    "NSCalendarsFullAccessUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The pet reminds you about meetings ahead of time: 5 minutes before, it comes out with a sign. Events are read only on this Mac and are never sent anywhere."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Питомец заранее напоминает о встречах: за 5 минут выходит с табличкой. События читаются только на этом Mac и никуда не отправляются."
+          }
+        }
+      }
+    },
+    "NSCalendarsUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The pet reminds you about meetings ahead of time: 5 minutes before, it comes out with a sign. Events are read only on this Mac and are never sent anywhere."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Питомец заранее напоминает о встречах: за 5 минут выходит с табличкой. События читаются только на этом Mac и никуда не отправляются."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

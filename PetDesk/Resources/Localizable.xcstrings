@@ -1,0 +1,2547 @@
+{
+  "sourceLanguage": "ru",
+  "strings": {
+    "": {
+      "shouldTranslate": false
+    },
+    " · есть ссылка": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · has a link"
+          }
+        }
+      }
+    },
+    " · рекорд: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · best: %@"
+          }
+        }
+      }
+    },
+    " · спрятан": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · hidden"
+          }
+        }
+      }
+    },
+    "%@ из %@ очков роста до «%@»": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ of %2$@ growth points to “%3$@”"
+          }
+        }
+      }
+    },
+    "%@ очков роста за всё время": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ growth points all time"
+          }
+        }
+      }
+    },
+    "%lld мин": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min"
+          }
+        }
+      }
+    },
+    "%lld мин в потоке": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min in flow"
+          }
+        }
+      }
+    },
+    "%lld ч %lld мин": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld h %2$lld min"
+          }
+        }
+      }
+    },
+    "71 300 из 150 000 очков роста до «Взрослый»": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "71,300 of 150,000 growth points to “Grown-up”"
+          }
+        }
+      }
+    },
+    "Mac": {
+      "shouldTranslate": false
+    },
+    "PetDesk откроется сам, когда вы войдёте в систему.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PetDesk opens by itself when you log in."
+          }
+        }
+      }
+    },
+    "bash": {
+      "shouldTranslate": false
+    },
+    "fish": {
+      "shouldTranslate": false
+    },
+    "zsh": {
+      "shouldTranslate": false
+    },
+    "«?» — ждёт вашего ответа": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“?” — waiting for your answer"
+          }
+        }
+      }
+    },
+    "«…» — агент работает": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“…” — the agent is working"
+          }
+        }
+      }
+    },
+    "«✓» — готово": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“✓” — done"
+          }
+        }
+      }
+    },
+    "Агент закончил: конфетти и довольный питомец.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The agent is done: confetti and a happy pet."
+          }
+        }
+      }
+    },
+    "Агент сделает резервную копию, ничего не удалит из ваших хуков и проверит связь с питомцем.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The agent makes a backup, removes nothing from your hooks and checks the connection to the pet."
+          }
+        }
+      }
+    },
+    "Аура в потоке": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flow aura"
+          }
+        }
+      }
+    },
+    "Без перерыва %lld мин — пора отдохнуть": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min without a break — time to rest"
+          }
+        }
+      }
+    },
+    "Без перерыва 64 мин — пора отдохнуть": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "64 min without a break — time to rest"
+          }
+        }
+      }
+    },
+    "Без фона": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No background"
+          }
+        }
+      }
+    },
+    "Бережно с настройками": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Careful with your settings"
+          }
+        }
+      }
+    },
+    "Бодрость": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Energy"
+          }
+        }
+      }
+    },
+    "Большой": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Large"
+          }
+        }
+      }
+    },
+    "Быстрая печать разгоняет счётчик, на ×50 загорается клавиатура.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fast typing builds up the counter; at ×50 the keyboard catches fire."
+          }
+        }
+      }
+    },
+    "В потоке сегодня %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In flow today: %@"
+          }
+        }
+      }
+    },
+    "В потоке сегодня 1 ч 12 мин": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In flow today: 1 h 12 min"
+          }
+        }
+      }
+    },
+    "В потоке сегодня: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In flow today: %@"
+          }
+        }
+      }
+    },
+    "В ударе: комбо и огонь": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On a roll: combo and fire"
+          }
+        }
+      }
+    },
+    "Валентин": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valentine"
+          }
+        }
+      }
+    },
+    "Взрослый": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grown-up"
+          }
+        }
+      }
+    },
+    "Видимость, запись экрана и автозапуск": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visibility, screen recording and launch at login"
+          }
+        }
+      }
+    },
+    "Видно календарей: %lld, событий сегодня и завтра: %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calendars visible: %1$lld, events today and tomorrow: %2$lld"
+          }
+        }
+      }
+    },
+    "Вижу только сам факт нажатия": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I only see that a key was pressed"
+          }
+        }
+      }
+    },
+    "Включите напоминания ещё раз": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn the reminders on again"
+          }
+        }
+      }
+    },
+    "Включите переключатель рядом с PetDesk.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on the switch next to PetDesk."
+          }
+        }
+      }
+    },
+    "Возраст": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Age"
+          }
+        }
+      }
+    },
+    "Возраст в превью": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Age in the preview"
+          }
+        }
+      }
+    },
+    "Вставьте его в Claude Code, Codex или другого агента — он сам подключит хуки PetDesk.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste it into Claude Code, Codex or another agent — it will set up the PetDesk hooks itself."
+          }
+        }
+      }
+    },
+    "Вставьте его в конец файла %@ и откройте новую вкладку терминала.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste it at the end of %@ and open a new terminal tab."
+          }
+        }
+      }
+    },
+    "Встреч в ближайшие сутки нет": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No meetings in the next 24 hours"
+          }
+        }
+      }
+    },
+    "Вы видите питомца, а в демонстрации экрана и на скриншотах его нет.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You see the pet, but it doesn't show up in screen sharing or screenshots."
+          }
+        }
+      }
+    },
+    "Выйти из PetDesk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quit PetDesk"
+          }
+        }
+      }
+    },
+    "Выключите, чтобы спрятать питомца; PetDesk продолжит работать в строке меню.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn off to hide the pet; PetDesk keeps running in the menu bar."
+          }
+        }
+      }
+    },
+    "Вырос!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grown up!"
+          }
+        }
+      }
+    },
+    "Готово": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "Грусть": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sadness"
+          }
+        }
+      }
+    },
+    "Гусь Гоша": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gus the Goose"
+          }
+        }
+      }
+    },
+    "ДР": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "B-day"
+          }
+        }
+      }
+    },
+    "День рождения": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Birthday"
+          }
+        }
+      }
+    },
+    "День рождения питомца (%lld)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pet's birthday (%lld)"
+          }
+        }
+      }
+    },
+    "День святого Валентина": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valentine's Day"
+          }
+        }
+      }
+    },
+    "Для CI, деплоя и своих скриптов": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For CI, deploys and your own scripts"
+          }
+        }
+      }
+    },
+    "До Нового года %lld дней": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld day until New Year"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld days until New Year"
+                }
+              }
+            }
+          }
+        },
+        "ru": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "До Нового года %lld дня"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "До Нового года %lld дней"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "До Нового года %lld день"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "До Нового года %lld дня"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Завтра Новый год!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Year's tomorrow!"
+          }
+        }
+      }
+    },
+    "Зайка Зефир": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marshmallow the Bunny"
+          }
+        }
+      }
+    },
+    "Закрывать глаза на пароле": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close eyes on passwords"
+          }
+        }
+      }
+    },
+    "Замечать, что происходит с Mac": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notice what's happening with the Mac"
+          }
+        }
+      }
+    },
+    "Запускать при входе": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Launch at login"
+          }
+        }
+      }
+    },
+    "Затихать во время созвона": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stay quiet during calls"
+          }
+        }
+      }
+    },
+    "Зима и Новый год": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Winter and New Year"
+          }
+        }
+      }
+    },
+    "Зимние каникулы ❄": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Winter holidays ❄"
+          }
+        }
+      }
+    },
+    "ИИ-агенты": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI agents"
+          }
+        }
+      }
+    },
+    "ИИ-агенты, терминал и календарь": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI agents, terminal and calendar"
+          }
+        }
+      }
+    },
+    "Как в системе": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System"
+          }
+        }
+      }
+    },
+    "Как питомец отзывается на вашу работу и на Mac": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How the pet responds to your work and your Mac"
+          }
+        }
+      }
+    },
+    "Как растёт": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How it grows"
+          }
+        }
+      }
+    },
+    "Как сейчас": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As now"
+          }
+        }
+      }
+    },
+    "Как со мной обращаться": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How to handle me"
+          }
+        }
+      }
+    },
+    "Календарь": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calendar"
+          }
+        }
+      }
+    },
+    "Календарь: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calendar: %@"
+          }
+        }
+      }
+    },
+    "Когда заняты микрофон или камера, не прыгает и не искрит. PetDesk не слушает и не смотрит.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "While the microphone or camera is in use, it doesn't jump or sparkle. PetDesk doesn't listen or watch."
+          }
+        }
+      }
+    },
+    "Когда ты вводишь пароль, я закрываю глаза, а macOS вообще перестаёт передавать мне нажатия.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you type a password, I close my eyes, and macOS stops sending me key presses altogether."
+          }
+        }
+      }
+    },
+    "Команда шла дольше 30 секунд: прошла — радуется, упала — сникает. Передаётся только имя команды.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A command ran longer than 30 seconds: it passed — the pet cheers, it failed — the pet droops. Only the command name is sent."
+          }
+        }
+      }
+    },
+    "Команды дольше %lld секунд": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commands longer than %lld seconds"
+          }
+        }
+      }
+    },
+    "Конфиденциальность и безопасность → Календари.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy & Security → Calendars."
+          }
+        }
+      }
+    },
+    "Котик Уголёк": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ember the Kitten"
+          }
+        }
+      }
+    },
+    "Кто живёт на рабочем столе, какого он размера и как растёт": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who lives on your desktop, how big it is and how it grows"
+          }
+        }
+      }
+    },
+    "Лис Рыжик": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ginger the Fox"
+          }
+        }
+      }
+    },
+    "Ловит листок, когда вы что-то копируете. Что скопировано, PetDesk не читает.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Catches a sheet of paper when you copy something. PetDesk doesn't read what you copied."
+          }
+        }
+      }
+    },
+    "Ловить скопированное": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Catch what you copy"
+          }
+        }
+      }
+    },
+    "Любовь": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Love"
+          }
+        }
+      }
+    },
+    "Лягушонок Квака": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Croaky the Frog"
+          }
+        }
+      }
+    },
+    "Маленький": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Small"
+          }
+        }
+      }
+    },
+    "Маленький шаг — тоже шаг": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A small step is still a step"
+          }
+        }
+      }
+    },
+    "Малыш": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baby"
+          }
+        }
+      }
+    },
+    "Мишка Пончик": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Donut the Bear"
+          }
+        }
+      }
+    },
+    "Мне повезло с человеком": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm lucky to have you"
+          }
+        }
+      }
+    },
+    "Мне сегодня %lld лет!": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "I'm %lld year old today!"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "I'm %lld years old today!"
+                }
+              }
+            }
+          }
+        },
+        "ru": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Мне сегодня %lld года!"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Мне сегодня %lld лет!"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Мне сегодня %lld год!"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Мне сегодня %lld года!"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Мне сегодня год!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm one year old today!"
+          }
+        }
+      }
+    },
+    "Мой питомец": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My pet"
+          }
+        }
+      }
+    },
+    "На рабочем столе": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On the desktop"
+          }
+        }
+      }
+    },
+    "На экране": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On screen"
+          }
+        }
+      }
+    },
+    "Наведите на питомца, чтобы примерить его, или нажмите ▶︎ у реакции. Питомца можно погладить и тыкнуть.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hover over a pet to try it on, or press ▶︎ next to a reaction. You can stroke and poke the pet."
+          }
+        }
+      }
+    },
+    "Над питомцем висит облачко, пока агент думает.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A bubble hangs above the pet while the agent is thinking."
+          }
+        }
+      }
+    },
+    "Нажатий клавиш: %@ · тапов по питомцу: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Key presses: %1$@ · taps on the pet: %2$@"
+          }
+        }
+      }
+    },
+    "Напоминать о встречах за 5 минут": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remind about meetings 5 minutes ahead"
+          }
+        }
+      }
+    },
+    "Наряжаться к праздникам и дарить подарки": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dress up for holidays and give gifts"
+          }
+        }
+      }
+    },
+    "Настроение": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mood"
+          }
+        }
+      }
+    },
+    "Настройки PetDesk → Подключения → «Напоминать о встречах за 5 минут».": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PetDesk Settings → Integrations → “Remind about meetings 5 minutes ahead”."
+          }
+        }
+      }
+    },
+    "Настройки…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings…"
+          }
+        }
+      }
+    },
+    "Начать заново": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start over"
+          }
+        }
+      }
+    },
+    "Начать рост заново?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start growing over?"
+          }
+        }
+      }
+    },
+    "Начать рост заново…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start growing over…"
+          }
+        }
+      }
+    },
+    "Не забывай пить воду 💧": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Don't forget to drink water 💧"
+          }
+        }
+      }
+    },
+    "Не знаю, какие клавиши ты нажимаешь. Ничего не записывается и никуда не отправляется.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I don't know which keys you press. Nothing is recorded or sent anywhere."
+          }
+        }
+      }
+    },
+    "Не подглядываю за паролями": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I don't peek at passwords"
+          }
+        }
+      }
+    },
+    "Не показывать в демонстрации экрана": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide from screen sharing"
+          }
+        }
+      }
+    },
+    "Нет доступа к календарю": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No access to the calendar"
+          }
+        }
+      }
+    },
+    "Новогодняя ночь": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Year's Eve"
+          }
+        }
+      }
+    },
+    "Новый год": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Year"
+          }
+        }
+      }
+    },
+    "Новый год, Хэллоуин, День святого Валентина и день рождения питомца. Раз в день — подарок на клавиатуре.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Year, Halloween, Valentine's Day and the pet's birthday. Once a day, a gift on the keyboard."
+          }
+        }
+      }
+    },
+    "Нужен доступ к мониторингу ввода": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needs Input Monitoring access"
+          }
+        }
+      }
+    },
+    "Облачко над головой: агент думает, ждёт вас или закончил.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A bubble above the head: the agent is thinking, waiting for you or done."
+          }
+        }
+      }
+    },
+    "Откройте Системные настройки": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open System Settings"
+          }
+        }
+      }
+    },
+    "Открыть настройки": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Settings"
+          }
+        }
+      }
+    },
+    "Открыть папку": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Folder"
+          }
+        }
+      }
+    },
+    "Открыть папку питомцев": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Pets Folder"
+          }
+        }
+      }
+    },
+    "Отмена": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "Отменить нельзя": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This can't be undone"
+          }
+        }
+      }
+    },
+    "Очки роста обнулятся": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Growth points will reset"
+          }
+        }
+      }
+    },
+    "Очки роста, настроение и бодрость начнутся заново, вернуть их не получится.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Growth points, mood and energy start from scratch, and there's no way to get them back."
+          }
+        }
+      }
+    },
+    "Папка с питомцами": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pets folder"
+          }
+        }
+      }
+    },
+    "Перезапустить": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restart"
+          }
+        }
+      }
+    },
+    "Перетащи, чтобы подвинуть. Поводи мышкой, чтобы погладить, тапни — подпрыгну. Меню — правый клик или лапка в строке меню.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag to move me. Move the pointer over me to stroke me, tap and I'll jump. The menu is a right-click or the paw in the menu bar."
+          }
+        }
+      }
+    },
+    "Питомец": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pet"
+          }
+        }
+      }
+    },
+    "Питомец барабанит лапами, чтобы вы не забыли заглянуть.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The pet drums its paws so you don't forget to check in."
+          }
+        }
+      }
+    },
+    "Питомец не видит нажатий клавиш": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The pet can't see key presses"
+          }
+        }
+      }
+    },
+    "Питомец показывает фразу в облачке над головой.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The pet shows a phrase in a bubble above its head."
+          }
+        }
+      }
+    },
+    "Питомец появляется, если был спрятан, и прибегает на экран с курсором.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The pet shows up if it was hidden and runs over to the screen with the pointer."
+          }
+        }
+      }
+    },
+    "Питомец радуется, грустит, удивляется, сыплет сердечками, засыпает или танцует.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The pet cheers, gets sad, is surprised, showers hearts, falls asleep or dances."
+          }
+        }
+      }
+    },
+    "Питомцу передаётся первое слово (например, npm), без аргументов. Редакторы, ssh, tmux и агенты не считаются.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only the first word (for example, npm) is sent to the pet, without arguments. Editors, ssh, tmux and agents don't count."
+          }
+        }
+      }
+    },
+    "Подарок ждёт на клавиатуре": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A gift is waiting on the keyboard"
+          }
+        }
+      }
+    },
+    "Подарок появится после %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A gift appears after %@"
+          }
+        }
+      }
+    },
+    "Подарок сегодня уже открыт": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's gift is already open"
+          }
+        }
+      }
+    },
+    "Подключения": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Integrations"
+          }
+        }
+      }
+    },
+    "Подключить агента: скопировать промпт": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect an agent: copy the prompt"
+          }
+        }
+      }
+    },
+    "Подрос!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Growing up!"
+          }
+        }
+      }
+    },
+    "Подросток": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teen"
+          }
+        }
+      }
+    },
+    "Позвать питомца": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Call the Pet"
+          }
+        }
+      }
+    },
+    "Позже": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Later"
+          }
+        }
+      }
+    },
+    "Пока вы вводите пароль, питомец закрывает глаза лапками, а нажатия не считаются.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "While you type a password, the pet covers its eyes with its paws and key presses aren't counted."
+          }
+        }
+      }
+    },
+    "Пока вы работаете": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "While you work"
+          }
+        }
+      }
+    },
+    "Показать ${reaction}": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show ${reaction}"
+          }
+        }
+      }
+    },
+    "Показать в превью": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show in the preview"
+          }
+        }
+      }
+    },
+    "Показать все в Finder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show All in Finder"
+          }
+        }
+      }
+    },
+    "Показать питомца": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show Pet"
+          }
+        }
+      }
+    },
+    "Показать реакцию питомца": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show a Pet Reaction"
+          }
+        }
+      }
+    },
+    "Показывать питомца": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show the pet"
+          }
+        }
+      }
+    },
+    "Показывать статус агентов": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show agent status"
+          }
+        }
+      }
+    },
+    "Покачивается, когда Mac играет звук. PetDesk не слушает звук, только видит, что он идёт.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sways when the Mac plays sound. PetDesk doesn't listen, it only sees that sound is playing."
+          }
+        }
+      }
+    },
+    "Полка": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shelf"
+          }
+        }
+      }
+    },
+    "После 10 минут ровной печати вокруг питомца загорается спокойная аура.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After 10 minutes of steady typing, a calm aura lights up around the pet."
+          }
+        }
+      }
+    },
+    "Праздники и сюрпризы": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Holidays and surprises"
+          }
+        }
+      }
+    },
+    "Привет! Я буду жить у тебя на рабочем столе": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hi! I'm going to live on your desktop"
+          }
+        }
+      }
+    },
+    "Примерить": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try on"
+          }
+        }
+      }
+    },
+    "Промпт для агента скопирован": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agent prompt copied"
+          }
+        }
+      }
+    },
+    "Просыпается вместе с Mac, радуется зарядке, переживает за батарею и потеет, когда Mac горячий.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wakes up with the Mac, is glad about charging, worries about the battery and sweats when the Mac is hot."
+          }
+        }
+      }
+    },
+    "Прошла — питомец радуется, упала — расстраивается.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passed — the pet cheers, failed — it gets upset."
+          }
+        }
+      }
+    },
+    "Радость": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joy"
+          }
+        }
+      }
+    },
+    "Размер на экране": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Size on screen"
+          }
+        }
+      }
+    },
+    "Разрешите доступ PetDesk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow PetDesk access"
+          }
+        }
+      }
+    },
+    "Разрешить": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow"
+          }
+        }
+      }
+    },
+    "Разрешить реакцию на клавиатуру…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow Keyboard Reactions…"
+          }
+        }
+      }
+    },
+    "Разрешить…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow…"
+          }
+        }
+      }
+    },
+    "Растёт и устаёт вместе с вами": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grows and gets tired along with you"
+          }
+        }
+      }
+    },
+    "Растёт, пока вы печатаете и тапаете по нему: нажатие клавиши — 1 очко роста, тап — %lld (до %lld тапов в день). Устаёт без перерывов и ночью, радуется перерывам и поглаживаниям. Выключено — всегда взрослый и бодрый.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grows while you type and tap it: a key press is 1 growth point, a tap is %1$lld (up to %2$lld taps a day). Gets tired without breaks and at night, enjoys breaks and strokes. When off, it's always grown-up and full of energy."
+          }
+        }
+      }
+    },
+    "Реагировать на долгие команды": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "React to long commands"
+          }
+        }
+      }
+    },
+    "Реакции": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reactions"
+          }
+        }
+      }
+    },
+    "Реакция": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reaction"
+          }
+        }
+      }
+    },
+    "Реакция питомца": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pet Reaction"
+          }
+        }
+      }
+    },
+    "Редкая форма пропадёт": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The rare form will be lost"
+          }
+        }
+      }
+    },
+    "Рекорд ×%lld!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record ×%lld!"
+          }
+        }
+      }
+    },
+    "Рекорд: ×%lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Best: ×%lld"
+          }
+        }
+      }
+    },
+    "Рост": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Growth"
+          }
+        }
+      }
+    },
+    "Рост и настроение": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Growth and mood"
+          }
+        }
+      }
+    },
+    "С Новым годом!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Happy New Year!"
+          }
+        }
+      }
+    },
+    "Салют": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fireworks"
+          }
+        }
+      }
+    },
+    "Самое сложное уже позади": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The hardest part is behind you"
+          }
+        }
+      }
+    },
+    "Светлый": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light"
+          }
+        }
+      }
+    },
+    "Свои питомцы": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your own pets"
+          }
+        }
+      }
+    },
+    "Свои питомцы в формате pet.json": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your own pets in pet.json format"
+          }
+        }
+      }
+    },
+    "Сделай паузу и потянись — я тоже потянусь": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take a break and stretch — I'll stretch too"
+          }
+        }
+      }
+    },
+    "Сегодня всё получится": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything will work out today"
+          }
+        }
+      }
+    },
+    "Сегодня я сияю ✨": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm shining today ✨"
+          }
+        }
+      }
+    },
+    "Сейчас он %@. Форма решится заново, когда питомец снова вырастет.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right now it's %@. The form will be decided again when the pet grows up again."
+          }
+        }
+      }
+    },
+    "Сейчас: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now: %@"
+          }
+        }
+      }
+    },
+    "Сейчас: %@ — %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now: %1$@ — %2$@"
+          }
+        }
+      }
+    },
+    "Сейчас: %@, %@ очков роста. Счёт начнётся с нуля.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now: %1$@, %2$@ growth points. The count starts from zero."
+          }
+        }
+      }
+    },
+    "Система": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System"
+          }
+        }
+      }
+    },
+    "Сказать питомцу": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tell the Pet"
+          }
+        }
+      }
+    },
+    "Сказать питомцу ${text}": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tell the pet ${text}"
+          }
+        }
+      }
+    },
+    "Скопировано": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copied"
+          }
+        }
+      }
+    },
+    "Скопировать": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy"
+          }
+        }
+      }
+    },
+    "Скопировать хук для": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy the hook for"
+          }
+        }
+      }
+    },
+    "Сладость или гадость?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trick or treat?"
+          }
+        }
+      }
+    },
+    "Следующая: %@ — %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next: %1$@ — %2$@"
+          }
+        }
+      }
+    },
+    "Сменить питомца": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change Pet"
+          }
+        }
+      }
+    },
+    "Снова станет малышом": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It becomes a baby again"
+          }
+        }
+      }
+    },
+    "Созвон с командой": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Team call"
+          }
+        }
+      }
+    },
+    "Сон": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep"
+          }
+        }
+      }
+    },
+    "Спрятан": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hidden"
+          }
+        }
+      }
+    },
+    "Спрятать питомца": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide Pet"
+          }
+        }
+      }
+    },
+    "Средний": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medium"
+          }
+        }
+      }
+    },
+    "Табличка с названием встречи; клик открывает ссылку на звонок. Нужен доступ к календарю.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A sign with the meeting name; a click opens the call link. Needs access to the calendar."
+          }
+        }
+      }
+    },
+    "Танец": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dance"
+          }
+        }
+      }
+    },
+    "Танцевать под музыку": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dance to music"
+          }
+        }
+      }
+    },
+    "Терминал": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminal"
+          }
+        }
+      }
+    },
+    "Только для питомца «%@», остальные растут как прежде.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only for “%@”; the other pets keep growing as before."
+          }
+        }
+      }
+    },
+    "Только имя команды": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only the command name"
+          }
+        }
+      }
+    },
+    "Ты мой любимый человек ♥": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You're my favorite human ♥"
+          }
+        }
+      }
+    },
+    "Ты печатаешь как профи": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You type like a pro"
+          }
+        }
+      }
+    },
+    "Ты сегодня отлично работаешь!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You're doing great today!"
+          }
+        }
+      }
+    },
+    "Ты справишься, я в тебя верю": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You've got this, I believe in you"
+          }
+        }
+      }
+    },
+    "Тёмный": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dark"
+          }
+        }
+      }
+    },
+    "Убрать всё с полки": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear the Shelf"
+          }
+        }
+      }
+    },
+    "Убрать облачко": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove the bubble"
+          }
+        }
+      }
+    },
+    "Удивление": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Surprise"
+          }
+        }
+      }
+    },
+    "Улыбнись, ты молодец": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smile, you're doing great"
+          }
+        }
+      }
+    },
+    "Ура!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yay!"
+          }
+        }
+      }
+    },
+    "Фон: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Background: %@"
+          }
+        }
+      }
+    },
+    "Фраза": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phrase"
+          }
+        }
+      }
+    },
+    "Хороший день для хорошего кода": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A good day for good code"
+          }
+        }
+      }
+    },
+    "Хук для терминала скопирован": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminal hook copied"
+          }
+        }
+      }
+    },
+    "Хэллоуин": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halloween"
+          }
+        }
+      }
+    },
+    "Чтобы напоминать о встречах, PetDesk нужно видеть ваш календарь. Сейчас доступ запрещён.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To remind you about meetings, PetDesk needs to see your calendar. Access is currently denied."
+          }
+        }
+      }
+    },
+    "Чтобы я реагировал, когда ты печатаешь, macOS попросит разрешение «Мониторинг ввода».": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So I can react when you type, macOS will ask for the “Input Monitoring” permission."
+          }
+        }
+      }
+    },
+    "Шиба Мочи": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mochi the Shiba"
+          }
+        }
+      }
+    },
+    "Это тебе ♥": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is for you ♥"
+          }
+        }
+      }
+    },
+    "Я горжусь тобой": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm proud of you"
+          }
+        }
+      }
+    },
+    "Язык": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Language"
+          }
+        }
+      }
+    },
+    "Язык интерфейса": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interface language"
+          }
+        }
+      }
+    },
+    "Язык сменится после перезапуска PetDesk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The language changes after PetDesk restarts"
+          }
+        }
+      }
+    },
+    "встреча": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "meeting"
+          }
+        }
+      }
+    },
+    "доступ есть": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "access granted"
+          }
+        }
+      }
+    },
+    "доступ ещё не запрашивался": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "access not requested yet"
+          }
+        }
+      }
+    },
+    "доступ запрещён": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "access denied"
+          }
+        }
+      }
+    },
+    "доступ неизвестен": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "access unknown"
+          }
+        }
+      }
+    },
+    "доступ ограничен системой": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "access restricted by the system"
+          }
+        }
+      }
+    },
+    "доступ только на запись": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "write-only access"
+          }
+        }
+      }
+    },
+    "ночной": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nocturnal"
+          }
+        }
+      }
+    },
+    "перерыв?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "break?"
+          }
+        }
+      }
+    },
+    "сейчас!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "now!"
+          }
+        }
+      }
+    },
+    "сияющий": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "shining"
+          }
+        }
+      }
+    },
+    "тсс": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "shh"
+          }
+        }
+      }
+    },
+    "через %lld мин": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in %lld min"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

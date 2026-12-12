@@ -1,0 +1,18 @@
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
+
+# Art drafts
+/sprites/
+/sprites.zip
+/PetDesk/art/
+
+# Build output
+.build/
+/PetDesk/build/
+/PetDesk/dist/
+
+# macOS
+.DS_Store
+
+# Local search config
+/.ignore
