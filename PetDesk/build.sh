@@ -57,6 +57,22 @@ ID="${SIGN_ID:-$(security find-identity -v -p codesigning | awk -F'"' '/Apple De
 ID="${ID:--}"
 TIMESTAMP=--timestamp=none
 [ "${SIGN_TIMESTAMP:-0}" = 1 ] && TIMESTAMP=--timestamp
-codesign --force --options runtime "$TIMESTAMP" \
-    --entitlements Resources/PetDesk.entitlements --sign "$ID" "$APP"
+# Updates: Sparkle.framework goes into Contents/Frameworks (the binary looks there through its rpath).
+# Its helpers are signed inside out with our identity, keeping the entitlements Sparkle gave Downloader.xpc:
+# that service, not the sandboxed app, downloads the feed and the update.
+SPARKLE="$APP/Contents/Frameworks/Sparkle.framework"
+mkdir -p "$APP/Contents/Frameworks"
+ditto "$(dirname "$BIN")/Sparkle.framework" "$SPARKLE"
+# Hardened runtime (needed for notarization) turns on library validation, and that rejects an ad-hoc
+# signed framework: an ad-hoc build is signed without it.
+RUNTIME=(--options runtime)
+[ "$ID" = - ] && RUNTIME=()
+SIGN=(codesign --force ${RUNTIME[@]+"${RUNTIME[@]}"} "$TIMESTAMP" --sign "$ID")
+"${SIGN[@]}" "$SPARKLE/Versions/B/XPCServices/Installer.xpc"
+"${SIGN[@]}" --preserve-metadata=entitlements "$SPARKLE/Versions/B/XPCServices/Downloader.xpc"
+"${SIGN[@]}" "$SPARKLE/Versions/B/Autoupdate"
+"${SIGN[@]}" "$SPARKLE/Versions/B/Updater.app"
+"${SIGN[@]}" "$SPARKLE"
+
+"${SIGN[@]}" --entitlements Resources/PetDesk.entitlements "$APP"
 echo "Built $APP"

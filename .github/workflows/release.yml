@@ -1,0 +1,102 @@
+# Build check on every push and PR. A release goes out when main gets a version (CFBundleShortVersionString
+# in PetDesk/Resources/Info.plist) that has no GitHub release yet: the DMG, appcast.xml for Sparkle and notes
+# from the CHANGELOG.md section of that version. To release: in one commit raise CFBundleShortVersionString and
+# CFBundleVersion (Sparkle compares the latter) and add "## X.Y.Z — date" to CHANGELOG.md.
+#
+# Secret SPARKLE_ED_PRIVATE_KEY: the private key that signs updates (generate_keys -x, see README).
+name: Release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# A new PR run cancels the previous one; a release on main is never cut short.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build (ad-hoc signed)
+        run: SIGN_ID=- ./PetDesk/build.sh
+
+  plan:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      release: ${{ steps.version.outputs.release }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(python3 -c "import plistlib; print(plistlib.load(open('PetDesk/Resources/Info.plist', 'rb'))['CFBundleShortVersionString'])")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if gh release view "v$version" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "Release v$version already exists: nothing to publish"
+            echo "release=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "New version $version: publishing a release"
+            echo "release=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: CHANGELOG.md has a section for the version
+        if: steps.version.outputs.release == 'true'
+        run: ./PetDesk/tools/release-notes.sh "${{ steps.version.outputs.version }}" > /dev/null
+
+  release:
+    # build stays a dependency: a failed check must not publish anything.
+    needs: [build, plan]
+    if: needs.plan.outputs.release == 'true'
+    runs-on: macos-latest
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: The update key is set up
+        env:
+          SPARKLE_ED_PRIVATE_KEY: ${{ secrets.SPARKLE_ED_PRIVATE_KEY }}
+        run: |
+          key=$(/usr/libexec/PlistBuddy -c 'Print SUPublicEDKey' PetDesk/Resources/Info.plist)
+          [ -n "$key" ] || { echo "SUPublicEDKey in Info.plist is empty: the app would never update"; exit 1; }
+          [ -n "$SPARKLE_ED_PRIVATE_KEY" ] || { echo "Secret SPARKLE_ED_PRIVATE_KEY is not set"; exit 1; }
+      # No Developer ID in CI: release.sh signs ad-hoc and skips notarization.
+      - name: DMG
+        run: SIGN_ID=- ./PetDesk/release.sh
+      - name: appcast.xml signed with the update key
+        env:
+          SPARKLE_ED_PRIVATE_KEY: ${{ secrets.SPARKLE_ED_PRIVATE_KEY }}
+        run: |
+          mkdir updates
+          cp "PetDesk/dist/PetDesk-$VERSION.dmg" updates/
+          ./PetDesk/tools/release-notes.sh "$VERSION" > "updates/PetDesk-$VERSION.md"
+          printf '%s' "$SPARKLE_ED_PRIVATE_KEY" | PetDesk/.build/artifacts/sparkle/Sparkle/bin/generate_appcast \
+            --ed-key-file - \
+            --download-url-prefix "https://github.com/$GITHUB_REPOSITORY/releases/download/v$VERSION/" \
+            --embed-release-notes \
+            --link "https://github.com/$GITHUB_REPOSITORY" \
+            updates
+          signature=$(sed -n 's/.*sparkle:edSignature="\([^"]*\)".*/\1/p' updates/appcast.xml | head -1)
+          swift PetDesk/tools/verify-update.swift \
+            "$(/usr/libexec/PlistBuddy -c 'Print SUPublicEDKey' PetDesk/Resources/Info.plist)" \
+            "updates/PetDesk-$VERSION.dmg" "$signature"
+      - name: GitHub release
+        run: |
+          ./PetDesk/tools/release-notes.sh "$VERSION" > notes.md
+          gh release create "v$VERSION" "updates/PetDesk-$VERSION.dmg" updates/appcast.xml \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "PetDesk $VERSION" \
+            --notes-file notes.md

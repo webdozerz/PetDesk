@@ -10,5 +10,11 @@
     <!-- File shelf: keep access to files dropped on the pet across restarts. -->
     <key>com.apple.security.files.user-selected.read-only</key><true/>
     <key>com.apple.security.files.bookmarks.app-scope</key><true/>
+    <!-- Updates: Sparkle's installer XPC services in the app bundle (SUEnableInstallerLauncherService). -->
+    <key>com.apple.security.temporary-exception.mach-lookup.global-name</key>
+    <array>
+        <string>app.petdesk.mvp-spks</string>
+        <string>app.petdesk.mvp-spki</string>
+    </array>
 </dict>
 </plist>

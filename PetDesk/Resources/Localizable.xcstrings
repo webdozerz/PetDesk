@@ -578,6 +578,16 @@
         }
       }
     },
+    "Доступно обновление…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update Available…"
+          }
+        }
+      }
+    },
     "Завтра Новый год!": {
       "localizations": {
         "en": {
@@ -1230,6 +1240,32 @@
         }
       }
     },
+    "Обновление не установилось": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The update was not installed"
+          }
+        }
+      }
+    },
+    "Ожидалась версия %@, запущена %@. Проверьте обновления ещё раз или скачайте новую версию со страницы релизов.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expected version %1$@, but %2$@ is running. Check for updates again or download the new version from the releases page."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Ожидалась версия %1$@, запущена %2$@. Проверьте обновления ещё раз или скачайте новую версию со страницы релизов."
+          }
+        }
+      }
+    },
     "Отблагодарить автора": {
       "localizations": {
         "en": {
@@ -1667,6 +1703,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Try on"
+          }
+        }
+      }
+    },
+    "Проверить ещё раз": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check Again"
+          }
+        }
+      }
+    },
+    "Проверить обновления…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check for Updates…"
           }
         }
       }

@@ -1,6 +1,10 @@
 # Privacy
 
-PetDesk runs entirely on your Mac. It has no network code, no analytics and no network entitlement, so the App Sandbox does not let it connect anywhere.
+PetDesk runs entirely on your Mac. It has no analytics and no network entitlement, so the App Sandbox does not let the app itself connect anywhere.
+
+## Updates
+
+The only network traffic is the update check, done by the Sparkle updater's own helper service bundled with the app. It downloads `appcast.xml` (the list of versions) from the GitHub releases of this repository and, if you agree to install, the new DMG. It sends nothing about you and no system profile: GitHub sees your IP address and a User-Agent with the PetDesk and Sparkle versions. Automatic checks (once a day) run only if you allow them when PetDesk asks on the second launch; you can still check by hand from the menu.
 
 ## What it sees and why
 

@@ -27,6 +27,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
     private let calendar = CalendarWatcher()
     private let sound = SoundWatcher()
     private let clipboard = ClipboardWatcher()
+    private let updater = Updater()
     private var flowTracker = FlowTracker()
     private var lifeTimer: Timer?
     private var window: PetWindow!
@@ -122,6 +123,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
         } else {
             DispatchQueue.main.async { self.showOnboarding() }
         }
+        // After launch: it may show an alert about an update that did not install.
+        DispatchQueue.main.async { self.updater.start() }
     }
 
     // MARK: - AI agents (petdesk://agent?state=…)
@@ -560,6 +563,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
         menu.addItem(item(window.isVisible ? String(localized: "Спрятать питомца") : String(localized: "Показать питомца"), #selector(toggleVisible),
                           symbol: window.isVisible ? "eye.slash" : "eye"))
         menu.addItem(.separator())
+        if updater.isAvailable {
+            let update = updater.hasPendingUpdate
+                ? item(String(localized: "Доступно обновление…"), #selector(checkForUpdates), symbol: "arrow.down.circle.fill")
+                : item(String(localized: "Проверить обновления…"), #selector(checkForUpdates), symbol: "arrow.down.circle")
+            menu.addItem(update)
+        }
         menu.addItem(item(String(localized: "Настройки…"), #selector(openSettings), key: ",", symbol: "gearshape"))
         menu.addItem(item(String(localized: "Выйти из PetDesk"), #selector(quit), key: "q", symbol: "power"))
     }
@@ -644,6 +653,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
     }
 
     @objc private func openSettings() { settings.show() }
+
+    @objc private func checkForUpdates() { updater.checkForUpdates() }
 
     func menuDidClose(_ menu: NSMenu) { settings.refresh() }
 
@@ -831,4 +842,11 @@ extension AppDelegate: SettingsHost {
 
     var currentVitals: Vitals? { brain.vitals }
     var currentSeason: Season? { brain.season }
+}
+
+extension AppDelegate: NSMenuItemValidation {
+    /// Menus auto-enable their items: only the update check can be unavailable (one is already running).
+    func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
+        menuItem.action == #selector(checkForUpdates) ? updater.canCheck : true
+    }
 }

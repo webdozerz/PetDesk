@@ -41,7 +41,7 @@ Full description of every reaction and setting (in Russian): [PetDesk/README.md]
 ## Privacy
 
 - PetDesk counts **that** a key was pressed, never **which** key. The app stores only counters, settings and bookmarks to files you dropped on the shelf.
-- Nothing leaves your Mac: the app has no network code and no network entitlement.
+- Nothing leaves your Mac: the app itself has no network entitlement. The only thing that goes online is the update check: it downloads the list of versions from the GitHub releases page and sends nothing about you; GitHub sees only your IP address and the PetDesk version.
 - It runs in the macOS App Sandbox and does not use the Accessibility API.
 - The clipboard reaction looks only at the change counter, not at the content.
 - Calendar events are read on this Mac only and only if you turn the reminder on.
@@ -62,7 +62,11 @@ Or do steps 2–3 in one command:
 xattr -dr com.apple.quarantine /Applications/PetDesk.app
 ```
 
-You only need this once per download. If you would rather not trust a downloaded binary, [build it from source](#build-from-source): a build made on your own Mac opens without warnings.
+You only need this for a DMG you downloaded yourself: updates delivered through the app open without a warning. If you would rather not trust a downloaded binary, [build it from source](#build-from-source): a build made on your own Mac opens without warnings.
+
+### Updates
+
+Starting with 1.1.0 PetDesk updates itself. On the second launch it asks whether to check for updates automatically; if you agree, it looks for a new version once a day and offers to install it. To check by hand: menu bar icon → **Check for Updates…**. Every update is signed with the author's key, and the app refuses a file with any other signature.
 
 ### Input Monitoring
 
@@ -94,7 +98,32 @@ Transparent PNG of every pet in every state (the pictures above are the `idle` f
 .build/debug/PetDesk --export-sprites ~/Desktop/pets
 ```
 
-### Release build
+### Publishing a release
+
+GitHub Actions (`.github/workflows/release.yml`) publishes a release when `main` gets a version that has no release yet. To release, in one commit:
+
+1. Raise `CFBundleShortVersionString` and `CFBundleVersion` in `PetDesk/Resources/Info.plist`. Sparkle compares `CFBundleVersion`, so the build number must grow with every release.
+2. Add a `## X.Y.Z — date` section to `CHANGELOG.md`: it becomes the release notes on GitHub and in the update window.
+
+CI builds the DMG, writes `appcast.xml` with the update signature, checks it against the key in `Info.plist` and publishes the release. The app reads the list of versions from `appcast.xml` of the latest release. A push without a new version only checks the build.
+
+The update signing key is created once. Without it CI does not publish a release and the app does not turn on update checks:
+
+```bash
+cd PetDesk && swift package resolve
+.build/artifacts/sparkle/Sparkle/bin/generate_keys
+```
+
+`generate_keys` stores the private key in your keychain and prints the public one: put it into `SUPublicEDKey` in `PetDesk/Resources/Info.plist`. Then export the private key into the repository secret `SPARKLE_ED_PRIVATE_KEY` and delete the file:
+
+```bash
+.build/artifacts/sparkle/Sparkle/bin/generate_keys -x sparkle-key.txt
+gh secret set SPARKLE_ED_PRIVATE_KEY < sparkle-key.txt && rm sparkle-key.txt
+```
+
+Never lose or replace the key: installed copies accept only updates signed with it. Keep a backup, for example in a password manager.
+
+#### Building the DMG by hand
 
 ```bash
 cd PetDesk && ./release.sh
