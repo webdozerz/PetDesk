@@ -12,6 +12,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
         static let music = "danceToMusic", flowOn = "flowAura", copy = "copyReaction"
         static let flowDay = "flowDay", flowToday = "flowToday", flowBest = "flowBest"
         static let seasons = "seasons", firstSeen = "firstSeen", greetedDay = "greetedDay", giftOpenedDay = "giftOpenedDay"
+        static let quitByUser = "quitByUser"
     }
     private typealias Size = PetSize
 
@@ -35,6 +36,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
     private var statusItem: NSStatusItem!
     private var retryTimer: Timer?
     private lazy var settings = SettingsWindowController(host: self)
+    /// True once the pet is set up. Until then links are held back (see applicationDidFinishLaunching).
+    private var started = false
+    private var finishedLaunching = false
+    private var launchURLs: [URL] = []
+    private var launchFallback: Timer?
 
     private var guardEnabled: Bool { defaults.object(forKey: Key.guardOn) as? Bool ?? true }
     private func flag(_ key: String) -> Bool { defaults.object(forKey: key) as? Bool ?? true }
@@ -44,6 +50,34 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        // Agent and terminal hooks report with `open -g petdesk://…`, and `open` launches the app when it is
+        // not running. After the user quit PetDesk such a launch must not bring the pet back: the app waits
+        // for the link and quits again if it is only a status report (application(_:open:)). The timer is a
+        // safety net for a non-default launch that brings no link at all.
+        // Links that launched the app arrive before this call and wait in launchURLs.
+        finishedLaunching = true
+        let urls = launchURLs
+        launchURLs = []
+        let isDefault = notification.userInfo?[NSApplication.launchIsDefaultUserInfoKey] as? Bool ?? true
+        if !isDefault, defaults.bool(forKey: Key.quitByUser) {
+            if urls.isEmpty {
+                launchFallback = Timer.scheduledTimer(withTimeInterval: 3, repeats: false) { [weak self] _ in self?.startUp() }
+            } else {
+                application(NSApp, open: urls)
+            }
+            return
+        }
+        startUp()
+        if !urls.isEmpty { application(NSApp, open: urls) }
+    }
+
+    private func startUp() {
+        guard !started else { return }
+        started = true
+        launchFallback?.invalidate()
+        launchFallback = nil
+        defaults.removeObject(forKey: Key.quitByUser)
+
         PetLibrary.writeExampleIfNeeded()
         pets = PetLibrary.loadAll()
 
@@ -130,6 +164,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
     // MARK: - AI agents (petdesk://agent?state=…)
 
     func application(_ application: NSApplication, open urls: [URL]) {
+        guard finishedLaunching else {
+            launchURLs += urls
+            return
+        }
+        if !started {
+            if urls.allSatisfy(Self.isStatusReport) {
+                NSApp.terminate(nil)
+                return
+            }
+            startUp()
+        }
         for url in urls {
             if url.scheme?.lowercased() == "petdesk", url.host?.lowercased() == "settings" {
                 let tab = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "tab" }?.value
@@ -142,6 +187,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
                 brain.agentUpdate(update)
             }
         }
+    }
+
+    /// Background reports from agents and the terminal hook, as opposed to links a person opens on purpose.
+    private static func isStatusReport(_ url: URL) -> Bool {
+        AgentBoard.parse(url) != nil || TaskResult.parse(url) != nil
     }
 
     @objc private func copyAgentPrompt() {
@@ -167,6 +217,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
     // MARK: - Commands (petdesk://say, call, react)
 
     func perform(_ command: PetCommand) {
+        startUp()
         switch command {
         case .say(let text): brain.say(text)
         case .react(let reaction): brain.react(reaction)
@@ -415,6 +466,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
     }
 
     func applicationWillTerminate(_ notification: Notification) {
+        // Quit right after a launch by a status report: nothing was loaded, so there is nothing to save.
+        guard started else { return }
         life.save()
         saveFlow()
     }
@@ -690,7 +743,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
         defaults.set(!window.isVisible, forKey: Key.hidden)
     }
 
-    @objc private func quit() { NSApp.terminate(nil) }
+    @objc private func quit() {
+        defaults.set(true, forKey: Key.quitByUser)
+        NSApp.terminate(nil)
+    }
 
     // MARK: - Window size & position
 
