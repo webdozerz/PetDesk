@@ -14,7 +14,7 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
     func show(tab: SettingsModel.Tab? = nil) {
         if let tab { model.tab = tab }
         if window == nil {
-            let window = NSWindow(contentRect: CGRect(x: 0, y: 0, width: 880, height: 600),
+            let window = NSWindow(contentRect: CGRect(x: 0, y: 0, width: 880, height: 760),
                                   styleMask: [.titled, .closable, .miniaturizable, .fullSizeContentView],
                                   backing: .buffered, defer: false)
             window.title = "PetDesk"
@@ -25,7 +25,7 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
             hosting.sizingOptions = []
             window.contentViewController = hosting
             // Full-size content: the view runs under the title bar, so this is the whole window.
-            window.setContentSize(CGSize(width: 880, height: 620))
+            window.setContentSize(CGSize(width: 880, height: 760))
             window.center()
             window.delegate = self
             self.window = window
@@ -91,10 +91,32 @@ struct SettingsView: View {
                 .font(.footnote)
                 .foregroundStyle(.tertiary)
                 .fixedSize(horizontal: false, vertical: true)
+            donate
         }
         .padding(.horizontal, 14)
         .padding(.top, 40)
         .padding(.bottom, 16)
+    }
+
+    /// Always in sight, whichever tab is open.
+    private var donate: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 10) {
+                IconTile(symbol: "heart.fill", tint: .pink)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("Нравится PetDesk?").font(.system(size: 13, weight: .semibold))
+                    Text("Поддержите автора донатом").font(.footnote).foregroundStyle(.secondary)
+                }
+            }
+            Button { model.run(.donate) } label: {
+                Label("Отблагодарить автора", systemImage: "heart.fill")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.pill(.pink, prominent: true))
+        }
+        .padding(12)
+        .background(SwiftUI.Color.pink.opacity(0.08), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(SwiftUI.Color.pink.opacity(0.2), lineWidth: 0.5))
     }
 
     private var preview: some View {

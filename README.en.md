@@ -106,6 +106,10 @@ The result is `PetDesk/dist/PetDesk-<version>.dmg` and its SHA-256. Without a De
 xcrun notarytool store-credentials petdesk-notary --apple-id <apple-id> --team-id <team-id>
 ```
 
+## Support the author
+
+PetDesk is free. If you enjoy your pet, you can thank the author with a donation via T-Bank: [t.tb.ru/pm_short/5lM1tD5oliB](https://t.tb.ru/pm_short/5lM1tD5oliB). The same button is in the app, at the bottom of the left column of the Settings window.
+
 ## License
 
 [MIT](LICENSE).

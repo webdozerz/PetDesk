@@ -78,7 +78,12 @@ enum Setting: Hashable {
 }
 
 enum SettingsAction {
-    case copyAgentPrompt, copyHook(String), restartLife, openPetsFolder, grantAccess, clearAgents
+    case copyAgentPrompt, copyHook(String), restartLife, openPetsFolder, grantAccess, clearAgents, donate
+}
+
+enum Links {
+    /// Donation page (T-Bank fundraiser), opened in the default browser.
+    static let donate = URL(string: "https://t.tb.ru/pm_short/5lM1tD5oliB")!
 }
 
 /// Read-only lines shown next to the settings: records, today's numbers, access.

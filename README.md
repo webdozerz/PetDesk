@@ -106,6 +106,10 @@ cd PetDesk && ./release.sh
 xcrun notarytool store-credentials petdesk-notary --apple-id <apple-id> --team-id <team-id>
 ```
 
+## Поддержать автора
+
+PetDesk бесплатный. Если питомец вам понравился, можно отблагодарить автора донатом в Т-Банке: [t.tb.ru/pm_short/5lM1tD5oliB](https://t.tb.ru/pm_short/5lM1tD5oliB). Та же кнопка есть в приложении: внизу левой колонки окна настроек.
+
 ## Лицензия
 
 [MIT](LICENSE).

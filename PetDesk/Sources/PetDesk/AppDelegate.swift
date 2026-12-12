@@ -793,6 +793,7 @@ extension AppDelegate: SettingsHost {
         case .openPetsFolder: openPetsFolder()
         case .grantAccess: grantAccess()
         case .clearAgents: clearAgents()
+        case .donate: NSWorkspace.shared.open(Links.donate)
         }
     }
 

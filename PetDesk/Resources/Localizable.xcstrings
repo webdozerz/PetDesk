@@ -1200,6 +1200,16 @@
         }
       }
     },
+    "Нравится PetDesk?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enjoying PetDesk?"
+          }
+        }
+      }
+    },
     "Нужен доступ к мониторингу ввода": {
       "localizations": {
         "en": {
@@ -1216,6 +1226,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "A bubble above the head: the agent is thinking, waiting for you or done."
+          }
+        }
+      }
+    },
+    "Отблагодарить автора": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thank the Author"
           }
         }
       }
@@ -1426,6 +1446,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Today's gift is already open"
+          }
+        }
+      }
+    },
+    "Поддержите автора донатом": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support the author with a donation"
           }
         }
       }
