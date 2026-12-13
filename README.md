@@ -19,7 +19,7 @@
     <td align="center"><img src="docs/pets/mochi.png" width="140" alt="Шиба Мочи"><br><b>Мочи</b><br>шиба</td>
     <td align="center"><img src="docs/pets/kvaka.png" width="140" alt="Лягушонок Квака"><br><b>Квака</b><br>лягушонок</td>
     <td align="center"><img src="docs/pets/gosha.png" width="140" alt="Гусь Гоша"><br><b>Гоша</b><br>гусь</td>
-    <td></td>
+    <td align="center"><img src="docs/pets/tosha.png" width="140" alt="Енотик Тоша"><br><b>Тоша</b><br>енотик</td>
   </tr>
 </table>
 

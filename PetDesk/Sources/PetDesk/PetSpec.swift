@@ -66,6 +66,10 @@ struct PetSpec: Codable, Equatable {
     var hoodie: String?
     /// Hood lining, cuffs and drawstring tips.
     var hoodieTrim: String?
+    /// A dark band across the eyes, the raccoon way; the eyes get light rims so they read on it.
+    var mask: String?
+    /// Dark rings across the tail (bushy tail).
+    var tailRings: String?
 
     /// Child proportions for the baby and teen stages (bigger head and eyes, shorter tail); on by default.
     var childLook: Bool?
@@ -230,6 +234,13 @@ enum PetLibrary {
                 muzzle: nil, whiskers: false, cheeks: 0.3, cheekTufts: false, floppyEar: nil,
                 crookTail: nil, squint: 0, rim: nil, keyboard: .sky,
                 nose: .beak, headWidth: 0.92, wings: true, neck: true),
+        PetSpec(id: "tosha", name: String(localized: "Енотик Тоша"),
+                body: "#9A97A3", belly: "#E9E6EE", inner: "#D9A7B4", outline: "#3A3640",
+                eyes: .dot, iris: nil, ears: .pointy, tail: .bushy,
+                muzzle: "#F7F5FA", whiskers: true, cheeks: 0.8, cheekTufts: true, floppyEar: nil,
+                crookTail: nil, squint: 0, rim: "#D6D3E0", keyboard: .sky,
+                nose: .button, muzzleSize: 1.35, earTips: "#F2F0F6", tailTip: "#3E3A46",
+                brows: "#F7F5FA", mask: "#3E3A46", tailRings: "#4A4652"),
     ]
 
     /// Pixel pets are only loaded from the user's folder for now.

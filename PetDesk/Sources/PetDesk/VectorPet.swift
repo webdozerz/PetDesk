@@ -101,6 +101,12 @@ struct VectorPet {
             line.setStroke(); path.stroke()
             path.lineWidth = 20.5
             body.setStroke(); path.stroke()
+            if let rings = spec.tailRings.map(NSColor.init(hex:)) {
+                // Dashes along the tail read as rings across it.
+                path.lineCapStyle = .butt
+                path.setLineDash([6.5, 7.5], count: 2, phase: -9)
+                rings.setStroke(); path.stroke()
+            }
             if let tipColor = spec.tailTip.map(NSColor.init(hex:)) {
                 let r: CGFloat = 11
                 let tipDot = NSBezierPath(ovalIn: CGRect(x: tip.x - r, y: tip.y - r, width: r * 2, height: r * 2))
@@ -259,6 +265,7 @@ struct VectorPet {
             verticalGradient(head.bounds, [light, body, body, shade], [0, 0.35, 0.62, 1])
             NSBezierPath(ovalIn: CGRect(x: hx - 36, y: hy - 35, width: 38, height: 16))
                 .fill(with: NSColor.white.withAlphaComponent(isDark ? 0.06 : 0.18))
+            if let mask = spec.mask.map(NSColor.init(hex:)) { maskPath.fill(with: mask) }
             if let stripes = spec.stripes.map(NSColor.init(hex:)) {
                 for i in -1...1 {
                     let x = hx + CGFloat(i) * 8
@@ -277,6 +284,17 @@ struct VectorPet {
             }
         }
         stroke(head, line, 2.4)
+    }
+
+    /// Raccoon mask: an oval around each eye drooping outward, joined by a bridge over the nose.
+    private var maskPath: NSBezierPath {
+        var shape = CGPath(rect: CGRect(x: hx - 9, y: hy - 1, width: 18, height: 11), transform: nil)
+        for side in [-1.0, 1.0] as [CGFloat] {
+            let e = eyeCenter(side)
+            var t = CGAffineTransform(translationX: e.x + side * 3, y: e.y + 2).rotated(by: side * 0.28)
+            shape = shape.union(CGPath(ellipseIn: CGRect(x: -18, y: -12.5, width: 36, height: 25), transform: &t))
+        }
+        return NSBezierPath(cgPath: shape)
     }
 
     /// Ears turn around their base: outward when flattened, a quick flick now and then.
@@ -479,7 +497,8 @@ struct VectorPet {
     private func drawEyePair() {
         let closed = max(p.blink, p.sleep, p.cover > 0.3 ? 1 : 0)
         let eyeDark = NSColor(hex: "#2B1D18")
-        let lineColor = spec.eyes == .cat ? NSColor(hex: spec.iris ?? "#F2D44E") : (isDark ? NSColor.white : eyeDark)
+        let onMask = spec.mask != nil
+        let lineColor = spec.eyes == .cat ? NSColor(hex: spec.iris ?? "#F2D44E") : (isDark || onMask ? NSColor.white : eyeDark)
         let lx = p.look.x, ly = p.look.y
         let wide = 1 + p.surprise * 0.2
         for side in [-1.0, 1.0] as [CGFloat] {
@@ -564,6 +583,10 @@ struct VectorPet {
                 let h = 17 * open * wide, w = 14 * wide
                 pupilCenter = CGPoint(x: ex + lx * 2.2, y: ey + ly * 1.8)
                 eyeOval = CGRect(x: pupilCenter.x - w / 2, y: pupilCenter.y - h / 2, width: w, height: h)
+                if onMask {
+                    // A light rim keeps the dark eye visible on the mask.
+                    NSBezierPath(ovalIn: eyeOval.insetBy(dx: -2.6, dy: -2.6)).fill(with: NSColor.white.withAlphaComponent(0.9))
+                }
                 NSBezierPath(ovalIn: eyeOval).fill(with: eyeDark)
             }
             if open > 0.5 && !(bumps && spec.iris != nil) {
@@ -582,7 +605,7 @@ struct VectorPet {
                 let lidOval = CGRect(x: lidBox.midX - lidBox.width * 0.9, y: cut - lidBox.height * 1.2,
                                      width: lidBox.width * 1.8, height: lidBox.height * 1.2)
                 clipped(to: NSBezierPath(ovalIn: lidBox.insetBy(dx: -0.6, dy: -0.6))) {
-                    NSBezierPath(ovalIn: lidOval).fill(with: body)
+                    NSBezierPath(ovalIn: lidOval).fill(with: spec.mask.map(NSColor.init(hex:)) ?? body)
                     stroke(NSBezierPath(ovalIn: lidOval), spec.eyes == .cat ? line : eyeDark, 2)
                 }
             }

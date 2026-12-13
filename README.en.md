@@ -19,7 +19,7 @@ Seven pets to choose from, all drawn in code:
     <td align="center"><img src="docs/pets/mochi.png" width="140" alt="Mochi the shiba"><br><b>Mochi</b><br>shiba</td>
     <td align="center"><img src="docs/pets/kvaka.png" width="140" alt="Kvaka the frog"><br><b>Kvaka</b><br>frog</td>
     <td align="center"><img src="docs/pets/gosha.png" width="140" alt="Gosha the goose"><br><b>Gosha</b><br>goose</td>
-    <td></td>
+    <td align="center"><img src="docs/pets/tosha.png" width="140" alt="Tosha the raccoon"><br><b>Tosha</b><br>raccoon</td>
   </tr>
 </table>
 

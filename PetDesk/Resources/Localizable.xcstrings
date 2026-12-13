@@ -618,6 +618,16 @@
         }
       }
     },
+    "Енотик Тоша": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tosha the Raccoon"
+          }
+        }
+      }
+    },
     "Завтра Новый год!": {
       "localizations": {
         "en": {
