@@ -52,6 +52,14 @@ Details: [PRIVACY.md](PRIVACY.md).
 
 Requirements: macOS 14 Sonoma or later, Apple silicon.
 
+The easiest way is one command in Terminal. It downloads the latest release, puts PetDesk in Applications and opens it without the macOS warning: files downloaded with `curl` are not marked as coming from the internet.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/webdozerz/PetDesk/main/install.sh | bash
+```
+
+Without Terminal:
+
 1. Download the latest `PetDesk-x.y.z.dmg` from [Releases](../../releases), open it and drag PetDesk to Applications.
 2. Open PetDesk. Releases are not signed with an Apple Developer ID yet, so macOS refuses to open it the first time and says it cannot verify the developer. Click **Done**.
 3. Open **System Settings → Privacy & Security**, scroll down to the message about PetDesk and click **Open Anyway**, then confirm.
@@ -139,7 +147,7 @@ Never replace the certificate either: a release signed with another one resets t
 cd PetDesk && ./release.sh
 ```
 
-The result is `PetDesk/dist/PetDesk-<version>.dmg` and its SHA-256. Without a Developer ID certificate in the keychain the app is signed ad-hoc and not notarized. With one, `release.sh` signs the app and the DMG with it and sends the DMG to Apple for notarization; store the notarization credentials once first:
+The result is `PetDesk/dist/PetDesk-<version>.dmg` and its SHA-256. The DMG window with the instructions background is laid out by [dmgbuild](https://github.com/dmgbuild/dmgbuild): `release.sh` runs it when it is installed (`pip install dmgbuild`) or [uv](https://docs.astral.sh/uv/) is there. Without them the DMG has no background. Without a Developer ID certificate in the keychain the app is signed ad-hoc and not notarized. With one, `release.sh` signs the app and the DMG with it and sends the DMG to Apple for notarization; store the notarization credentials once first:
 
 ```bash
 xcrun notarytool store-credentials petdesk-notary --apple-id <apple-id> --team-id <team-id>

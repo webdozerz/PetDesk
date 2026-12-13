@@ -4,6 +4,7 @@ import AppKit
 /// - `PetDesk --preview out.png` — every pet in every state in one image (for checking the art).
 /// - `PetDesk --export-sprites dir` — transparent PNG per pet and state, plus one sheet per pet.
 /// - `PetDesk --export-icon AppIcon.iconset` — the app icon in every size `iconutil` expects.
+/// - `PetDesk --export-dmg-background dir` — the DMG window background, at 1x and 2x.
 enum PreviewRenderer {
     static var states: [(name: String, pose: Pose)] {
         var list: [(String, Pose)] = [("idle", Pose())]
@@ -286,6 +287,78 @@ enum PreviewRenderer {
                 }
                 try? png?.write(to: url.appendingPathComponent("icon_\(points)x\(points)\(suffix).png"))
             }
+        }
+    }
+
+    /// The DMG window: 640×520 pt. The app icon and the Applications link sit on the top row
+    /// (centers at x 160 and 480, y 165, see tools/dmg-settings.py); below them, how to get past Gatekeeper.
+    static let dmgWindow = CGSize(width: 640, height: 520)
+
+    static func renderDMGBackground(to dir: String) {
+        let url = URL(fileURLWithPath: dir, isDirectory: true)
+        try? FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+        for scale in [1, 2] {
+            let size = CGSize(width: dmgWindow.width * CGFloat(scale), height: dmgWindow.height * CGFloat(scale))
+            let png = image(size: size) { cg in
+                cg.scaleBy(x: CGFloat(scale), y: CGFloat(scale))
+                drawDMGBackground(cg)
+            }
+            try? png?.write(to: url.appendingPathComponent(scale == 2 ? "background@2x.png" : "background.png"))
+        }
+    }
+
+    private static func drawDMGBackground(_ cg: CGContext) {
+        let colors = [NSColor(srgbRed: 1.00, green: 0.97, blue: 0.92, alpha: 1).cgColor,
+                      NSColor(srgbRed: 1.00, green: 0.90, blue: 0.82, alpha: 1).cgColor] as CFArray
+        if let gradient = CGGradient(colorsSpace: CGColorSpace(name: CGColorSpace.sRGB), colors: colors, locations: [0, 1]) {
+            cg.drawLinearGradient(gradient, start: .zero, end: CGPoint(x: 0, y: dmgWindow.height), options: [])
+        }
+        let accent = NSColor(srgbRed: 0.93, green: 0.48, blue: 0.30, alpha: 1)
+
+        // Arrow from the app to Applications.
+        let arrow = NSBezierPath()
+        arrow.move(to: CGPoint(x: 250, y: 165))
+        arrow.line(to: CGPoint(x: 382, y: 165))
+        arrow.lineWidth = 6
+        arrow.lineCapStyle = .round
+        arrow.setLineDash([2, 12], count: 2, phase: 0)
+        accent.setStroke()
+        arrow.stroke()
+        let head = NSBezierPath()
+        head.move(to: CGPoint(x: 376, y: 151))
+        head.line(to: CGPoint(x: 392, y: 165))
+        head.line(to: CGPoint(x: 376, y: 179))
+        head.lineWidth = 6
+        head.lineCapStyle = .round
+        head.lineJoinStyle = .round
+        head.stroke()
+
+        // How to open an app macOS cannot verify (macOS 15 dropped Control-click → Open).
+        let card = CGRect(x: 32, y: 304, width: 576, height: 170)
+        NSColor(white: 1, alpha: 0.72).setFill()
+        NSBezierPath(roundedRect: card, xRadius: 16, yRadius: 16).fill()
+        let steps: [(String, String)] = [
+            ("Перетащите PetDesk в «Программы»", "Drag PetDesk to Applications"),
+            ("Откройте PetDesk и нажмите «Готово» в предупреждении", "Open PetDesk and click Done in the warning"),
+            ("Конфиденциальность и безопасность → «Всё равно открыть»",
+             "System Settings → Privacy & Security → Open Anyway"),
+        ]
+        let main: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 14, weight: .semibold),
+                                                   .foregroundColor: NSColor(white: 0.15, alpha: 1)]
+        let sub: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 12),
+                                                  .foregroundColor: NSColor(white: 0.42, alpha: 1)]
+        let number: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 14, weight: .bold),
+                                                     .foregroundColor: NSColor.white]
+        for (i, step) in steps.enumerated() {
+            let top = card.minY + 20 + CGFloat(i) * 50
+            let badge = CGRect(x: card.minX + 20, y: top + 2, width: 28, height: 28)
+            accent.setFill()
+            NSBezierPath(ovalIn: badge).fill()
+            let digit = NSAttributedString(string: "\(i + 1)", attributes: number)
+            let size = digit.size()
+            digit.draw(at: CGPoint(x: badge.midX - size.width / 2, y: badge.midY - size.height / 2))
+            (step.0 as NSString).draw(at: CGPoint(x: badge.maxX + 14, y: top - 1), withAttributes: main)
+            (step.1 as NSString).draw(at: CGPoint(x: badge.maxX + 14, y: top + 18), withAttributes: sub)
         }
     }
 

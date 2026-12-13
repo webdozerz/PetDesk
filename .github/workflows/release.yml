@@ -100,6 +100,11 @@ jobs:
           id=$(security find-identity -p codesigning "$keychain" | awk '/\)/ {print $2; exit}')
           [ -n "$id" ] || { echo "No signing identity in SIGNING_CERT_P12"; exit 1; }
           echo "id=$id" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: dmgbuild (lays out the DMG window)
+        run: pip install --quiet dmgbuild==2.0.0
       # No Developer ID in CI: release.sh skips notarization.
       - name: DMG
         run: SIGN_ID="${{ steps.signing.outputs.id }}" SIGN_RUNTIME=0 SKIP_NOTARIZE=1 ./PetDesk/release.sh

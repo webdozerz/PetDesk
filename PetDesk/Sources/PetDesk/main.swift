@@ -21,6 +21,10 @@ if let i = CommandLine.arguments.firstIndex(of: "--export-icon"), i + 1 < Comman
     PreviewRenderer.renderIcon(to: CommandLine.arguments[i + 1])
     exit(0)
 }
+if let i = CommandLine.arguments.firstIndex(of: "--export-dmg-background"), i + 1 < CommandLine.arguments.count {
+    PreviewRenderer.renderDMGBackground(to: CommandLine.arguments[i + 1])
+    exit(0)
+}
 if CommandLine.arguments.contains("--agent-prompt") {
     print(AgentSetup.prompt)
     exit(0)

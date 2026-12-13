@@ -52,6 +52,14 @@
 
 Нужна macOS 14 Sonoma или новее и Mac на Apple silicon.
 
+Проще всего одной командой в Терминале. Она скачает последний релиз, поставит PetDesk в «Программы» и откроет его без предупреждения macOS: файлы, скачанные через `curl`, не помечаются как загруженные из интернета.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/webdozerz/PetDesk/main/install.sh | bash
+```
+
+Без Терминала:
+
 1. Скачайте последний `PetDesk-x.y.z.dmg` в разделе [Releases](../../releases), откройте его и перетащите PetDesk в «Программы».
 2. Откройте PetDesk. Релизы пока не подписаны Apple Developer ID, поэтому в первый раз macOS не откроет приложение и скажет, что не может проверить разработчика. Нажмите **«Готово»**.
 3. Откройте **«Системные настройки» → «Конфиденциальность и безопасность»**, прокрутите вниз до сообщения о PetDesk, нажмите **«Всё равно открыть»** и подтвердите.
@@ -139,7 +147,7 @@ gh secret set SIGNING_CERT_PASSWORD < ~/petdesk-signing/signing.password
 cd PetDesk && ./release.sh
 ```
 
-Получится `PetDesk/dist/PetDesk-<версия>.dmg` и его SHA-256. Если в связке ключей нет сертификата Developer ID, приложение подписывается без сертификата и не проходит нотаризацию. Если сертификат есть, `release.sh` подписывает им приложение и DMG и отправляет DMG в Apple на нотаризацию. Перед этим один раз сохраните данные для нотаризации:
+Получится `PetDesk/dist/PetDesk-<версия>.dmg` и его SHA-256. Окно DMG с фоном-инструкцией раскладывает [dmgbuild](https://github.com/dmgbuild/dmgbuild): `release.sh` запускает его, если он установлен (`pip install dmgbuild`) или есть [uv](https://docs.astral.sh/uv/). Без них получится DMG без фона. Если в связке ключей нет сертификата Developer ID, приложение подписывается без сертификата и не проходит нотаризацию. Если сертификат есть, `release.sh` подписывает им приложение и DMG и отправляет DMG в Apple на нотаризацию. Перед этим один раз сохраните данные для нотаризации:
 
 ```bash
 xcrun notarytool store-credentials petdesk-notary --apple-id <apple-id> --team-id <team-id>
