@@ -22,6 +22,15 @@ swift build && .build/debug/PetDesk --preview preview.png
 .build/debug/PetDesk --preview-menu menu.png
 ```
 
+Картинки для репозитория и релизов, нарисованные тем же кодом:
+```bash
+.build/debug/PetDesk --demo-gif ../docs/demo.gif [id-питомца]        # анимация в начале README
+.build/debug/PetDesk --social-preview ../docs/social-preview.png     # превью ссылки на репозиторий
+.build/debug/PetDesk --export-icon AppIcon.iconset && iconutil -c icns AppIcon.iconset -o Resources/AppIcon.icns
+.build/debug/PetDesk --export-dmg-background dmg && \
+    tiffutil -cathidpicheck dmg/background.png dmg/background@2x.png -out Resources/dmg-background.tiff
+```
+
 ## Языки
 
 Интерфейс на русском и английском (для остальных языков системы — английский). Строки в коде пишутся по-русски через `String(localized:)` или литералы SwiftUI, переводы лежат в каталоге `Resources/Localizable.xcstrings`. `build.sh` сам добавляет в каталог новые строки из кода и компилирует его в `en.lproj`/`ru.lproj` внутри приложения; новую строку остаётся перевести в каталоге (вручную или в Xcode). Фразы Siri и Команд — в `AppShortcuts.xcstrings`, тексты запросов доступа — в `InfoPlist.xcstrings`. Промпт для подключения агента написан на двух языках прямо в `AgentSetup.swift`.

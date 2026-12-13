@@ -25,6 +25,15 @@ if let i = CommandLine.arguments.firstIndex(of: "--export-dmg-background"), i + 
     PreviewRenderer.renderDMGBackground(to: CommandLine.arguments[i + 1])
     exit(0)
 }
+if let i = CommandLine.arguments.firstIndex(of: "--demo-gif"), i + 1 < CommandLine.arguments.count {
+    let pet = i + 2 < CommandLine.arguments.count ? CommandLine.arguments[i + 2] : nil
+    PreviewRenderer.renderDemo(to: CommandLine.arguments[i + 1], petId: pet)
+    exit(0)
+}
+if let i = CommandLine.arguments.firstIndex(of: "--social-preview"), i + 1 < CommandLine.arguments.count {
+    PreviewRenderer.renderSocialPreview(to: CommandLine.arguments[i + 1])
+    exit(0)
+}
 if CommandLine.arguments.contains("--agent-prompt") {
     print(AgentSetup.prompt)
     exit(0)

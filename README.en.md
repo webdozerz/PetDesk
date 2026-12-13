@@ -4,6 +4,8 @@
 
 A tiny pet that lives on your Mac desktop. It taps along as you type, covers its eyes while you enter a password, dozes off when you step away and purrs when you pet it with the mouse.
 
+<p align="center"><img src="docs/demo.gif" width="312" alt="The cat types along with you, covers its eyes while you enter a password and cheers up when you pet it"></p>
+
 Seven pets to choose from, all drawn in code:
 
 <table>

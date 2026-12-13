@@ -13,7 +13,10 @@ let package = Package(
             name: "PetDesk",
             dependencies: [.product(name: "Sparkle", package: "Sparkle")],
             path: "Sources/PetDesk",
-            linkerSettings: [.unsafeFlags(["-Xlinker", "-rpath", "-Xlinker", "@executable_path/../Frameworks"])]
+            // The app finds Sparkle in Contents/Frameworks; a plain `swift build` binary (--preview and the other
+            // render modes) finds it next to itself in the build folder.
+            linkerSettings: [.unsafeFlags(["-Xlinker", "-rpath", "-Xlinker", "@executable_path/../Frameworks",
+                                           "-Xlinker", "-rpath", "-Xlinker", "@executable_path"])]
         )
     ]
 )

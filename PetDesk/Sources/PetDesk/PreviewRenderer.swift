@@ -1,10 +1,14 @@
 import AppKit
+import ImageIO
+import UniformTypeIdentifiers
 
 /// Offline rendering of the pets:
 /// - `PetDesk --preview out.png` — every pet in every state in one image (for checking the art).
 /// - `PetDesk --export-sprites dir` — transparent PNG per pet and state, plus one sheet per pet.
 /// - `PetDesk --export-icon AppIcon.iconset` — the app icon in every size `iconutil` expects.
 /// - `PetDesk --export-dmg-background dir` — the DMG window background, at 1x and 2x.
+/// - `PetDesk --demo-gif out.gif [pet-id]` — the animation at the top of the README.
+/// - `PetDesk --social-preview out.png` — the 1280×640 card GitHub shows for a link to the repository.
 enum PreviewRenderer {
     static var states: [(name: String, pose: Pose)] {
         var list: [(String, Pose)] = [("idle", Pose())]
@@ -109,6 +113,56 @@ enum PreviewRenderer {
             }
         }
         try? png?.write(to: URL(fileURLWithPath: path))
+    }
+
+    /// A looping GIF on a simulated clock: typing that builds a combo, a password (paws over the eyes),
+    /// then petting with the cursor.
+    static func renderDemo(to path: String, petId: String? = nil) {
+        let pets = PetLibrary.loadAll()
+        let pet = pets.first { $0.id == petId } ?? pets[0]
+        let fps = 15.0, scale: CGFloat = 1.5
+        let size = CGSize(width: (PetRenderer.stage.width * scale).rounded(), height: (PetRenderer.stage.height * scale).rounded())
+        let clock = FakeClock()
+        let brain = PetBrain()
+        brain.clock = { clock.t }
+        brain.resetClock()
+        brain.bestCombo = 0
+        let start = clock.t
+        var nextKey = 0.0, left = false
+        var frames: [CGImage] = []
+        let length = 11.5
+        for i in 0..<Int(length * fps) {
+            let time = Double(i) / fps
+            let keyEvery: Double? = (1.2..<6.0).contains(time) ? 0.11 : (7.4..<8.8).contains(time) ? 0.16 : nil
+            brain.passwordGuard = (7.2..<9.2).contains(time)
+            if (9.8..<11.0).contains(time) { brain.stroked(by: 14) }
+            // Sub-steps at 60 Hz, so key presses and particles run as in the app.
+            for _ in 0..<4 {
+                let t = clock.t - start
+                if let keyEvery, t >= nextKey {
+                    left.toggle()
+                    brain.keyPressed(leftHand: left)
+                    nextKey = t + keyEvery
+                } else if keyEvery == nil {
+                    nextKey = t
+                }
+                clock.t += 1 / (fps * 4)
+            }
+            let pose = brain.pose(pointer: .zero, systemIdle: 0)
+            if let frame = bitmap(size: size, { cg in
+                NSColor(srgbRed: 1.00, green: 0.95, blue: 0.89, alpha: 1).setFill()
+                CGRect(origin: .zero, size: size).fill()
+                cg.scaleBy(x: scale, y: scale)
+                cg.translateBy(x: PetRenderer.margin.side, y: PetRenderer.margin.top)
+                PetRenderer.drawScene(pet, pose: pose)
+            }) { frames.append(frame) }
+        }
+        let url = URL(fileURLWithPath: path) as CFURL
+        guard let gif = CGImageDestinationCreateWithURL(url, UTType.gif.identifier as CFString, frames.count, nil) else { return }
+        CGImageDestinationSetProperties(gif, [kCGImagePropertyGIFDictionary: [kCGImagePropertyGIFLoopCount: 0]] as CFDictionary)
+        let frameProperties = [kCGImagePropertyGIFDictionary: [kCGImagePropertyGIFDelayTime: 1 / fps]] as CFDictionary
+        for frame in frames { CGImageDestinationAddImage(gif, frame, frameProperties) }
+        CGImageDestinationFinalize(gif)
     }
 
     private final class FakeClock { var t = ProcessInfo.processInfo.systemUptime }
@@ -362,6 +416,42 @@ enum PreviewRenderer {
         }
     }
 
+    static func renderSocialPreview(to path: String) {
+        let size = CGSize(width: 1280, height: 640)
+        let png = image(size: size) { cg in
+            let colors = [NSColor(srgbRed: 1.00, green: 0.93, blue: 0.82, alpha: 1).cgColor,
+                          NSColor(srgbRed: 0.99, green: 0.75, blue: 0.58, alpha: 1).cgColor] as CFArray
+            if let gradient = CGGradient(colorsSpace: CGColorSpace(name: CGColorSpace.sRGB), colors: colors, locations: [0, 1]) {
+                cg.drawLinearGradient(gradient, start: .zero, end: CGPoint(x: 0, y: size.height), options: [])
+            }
+            let title = NSAttributedString(string: "PetDesk", attributes: [
+                .font: NSFont.systemFont(ofSize: 104, weight: .heavy), .foregroundColor: NSColor(white: 0.12, alpha: 1)])
+            let tagline = NSAttributedString(string: "A tiny desktop pet for macOS that types along with you", attributes: [
+                .font: NSFont.systemFont(ofSize: 36, weight: .medium), .foregroundColor: NSColor(white: 0.25, alpha: 1)])
+            title.draw(at: CGPoint(x: (size.width - title.size().width) / 2, y: 70))
+            tagline.draw(at: CGPoint(x: (size.width - tagline.size().width) / 2, y: 200))
+
+            // Every built-in pet at its keyboard, paws taking turns.
+            let pets = PetLibrary.loadAll().filter { pet in PetLibrary.builtIn.contains { $0.id == pet.id } }
+            let canvas = PetRenderer.canvas
+            let source = CGRect(x: 0, y: PetRenderer.headroom, width: canvas.width, height: canvas.height - PetRenderer.headroom)
+            let slot = (size.width - 80) / CGFloat(max(pets.count, 1))
+            let scale = slot / source.width
+            for (i, pet) in pets.enumerated() {
+                var pose = Pose()
+                if i % 2 == 0 { pose.leftPaw = 1 } else { pose.rightPaw = 1 }
+                pose.look = CGPoint(x: 0, y: 0.6)
+                cg.saveGState()
+                cg.translateBy(x: 40 + CGFloat(i) * slot, y: size.height - 40 - source.height * scale)
+                cg.scaleBy(x: scale, y: scale)
+                cg.translateBy(x: -source.minX, y: -source.minY)
+                PetRenderer.draw(pet, pose: pose)
+                cg.restoreGState()
+            }
+        }
+        try? png?.write(to: URL(fileURLWithPath: path))
+    }
+
     private static func drawIcon(_ pet: Pet, cg: CGContext) {
         let tile = CGRect(x: 100, y: 92, width: 824, height: 824)
         let shape = CGPath(roundedRect: tile, cornerWidth: 185, cornerHeight: 185, transform: nil)
@@ -396,6 +486,22 @@ enum PreviewRenderer {
         pose.look = CGPoint(x: 0, y: 0.2)
         PetRenderer.draw(pet, pose: pose)
         cg.restoreGState()
+    }
+
+    /// Renders into a transparent bitmap with a flipped (top-left origin) context.
+    private static func bitmap(size: CGSize, _ draw: (CGContext) -> Void) -> CGImage? {
+        guard let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(size.width), pixelsHigh: Int(size.height),
+                                         bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
+                                         colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0),
+              let base = NSGraphicsContext(bitmapImageRep: rep) else { return nil }
+        let cg = base.cgContext
+        cg.translateBy(x: 0, y: size.height)
+        cg.scaleBy(x: 1, y: -1)
+        NSGraphicsContext.saveGraphicsState()
+        NSGraphicsContext.current = NSGraphicsContext(cgContext: cg, flipped: true)
+        draw(cg)
+        NSGraphicsContext.restoreGraphicsState()
+        return rep.cgImage
     }
 
     /// Renders into a transparent bitmap with a flipped (top-left origin) context and returns PNG data.

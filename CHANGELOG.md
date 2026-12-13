@@ -1,29 +1,57 @@
-# Что нового в PetDesk
+# Что нового в PetDesk · What's new in PetDesk
 
-Раздел каждой версии становится текстом релиза на GitHub и окна обновления в приложении.
+Раздел каждой версии становится текстом релиза на GitHub и окна обновления в приложении: сначала по-русски, затем по-английски.
+
+Each version's section becomes the GitHub release text and the update window in the app: Russian first, then English.
 
 ## 1.1.4 — 2026-12-13
 
 - В окне установщика появилась подсказка: как перетащить PetDesk в «Программы» и открыть его в первый раз, если macOS предупреждает о неизвестном разработчике.
 - PetDesk можно установить одной командой в Терминале, без предупреждения macOS: `curl -fsSL https://raw.githubusercontent.com/webdozerz/PetDesk/main/install.sh | bash`.
 
+**English**
+
+- The installer window now shows how to drag PetDesk to Applications and open it the first time, when macOS warns about an unidentified developer.
+- PetDesk installs with one Terminal command, without the macOS warning: `curl -fsSL https://raw.githubusercontent.com/webdozerz/PetDesk/main/install.sh | bash`.
+
 ## 1.1.3 — 2026-12-13
 
 - Если разрешить «Мониторинг ввода», когда PetDesk уже запущен, он сам перезапускается и сразу начинает реагировать на печать. Раньше питомец ждал, пока его перезапустят вручную.
+
+**English**
+
+- When you allow Input Monitoring while PetDesk is running, it restarts by itself and reacts to typing right away. Before, the pet waited for you to restart it.
 
 ## 1.1.2 — 2026-12-13
 
 - У PetDesk появилась иконка.
 - Релизы теперь подписаны одним сертификатом, и разрешение «Мониторинг ввода» сохраняется при обновлениях. После перехода с 1.1.1 и более ранних версий macOS забудет его в последний раз: питомец заметит это и подскажет, как вернуть реакцию на клавиатуру.
 
+**English**
+
+- PetDesk has an app icon.
+- Releases are now signed with one certificate, so the Input Monitoring permission survives updates. Updating from 1.1.1 or earlier makes macOS forget it one last time: the pet notices and shows how to bring keyboard reactions back.
+
 ## 1.1.1 — 2026-12-13
 
 - Если вы закрыли PetDesk кнопкой «Выйти», он больше не запускается сам от сигналов ИИ-агентов и терминала. Питомец вернётся, когда вы откроете его снова или вызовете командой: «Сказать питомцу», «Позвать питомца» и другими.
+
+**English**
+
+- After you quit PetDesk, signals from AI agents and the terminal no longer launch it. The pet comes back when you open it or call it with a command: Tell the Pet, Call the Pet and others.
 
 ## 1.1.0 — 2026-12-13
 
 - PetDesk обновляется сам: в меню появился пункт «Проверить обновления…», а раз в день приложение проверяет новые версии само, если вы это разрешили. Эту версию нужно установить вручную, следующие придут через приложение.
 
+**English**
+
+- PetDesk updates itself: the menu has "Check for Updates…", and once a day the app looks for new versions if you allow it. Install this version by hand; the next ones come through the app.
+
 ## 1.0.0 — 2026-12-12
 
 - Первый выпуск.
+
+**English**
+
+- First release.
