@@ -4,6 +4,16 @@
 
 Each version's section becomes the GitHub release text and the update window in the app: Russian first, then English.
 
+## 1.1.5 — 2026-12-13
+
+- Новый питомец — енотик Тоша: серый, с тёмной маской вокруг глаз и полосатым хвостом.
+- В своих питомцах можно задать маску вокруг глаз (`mask`) и кольца на пушистом хвосте (`tailRings`).
+
+**English**
+
+- A new pet: Tosha the raccoon, grey, with a dark mask around the eyes and a striped tail.
+- Your own pets can have a mask around the eyes (`mask`) and rings on a bushy tail (`tailRings`).
+
 ## 1.1.4 — 2026-12-13
 
 - В окне установщика появилась подсказка: как перетащить PetDesk в «Программы» и открыть его в первый раз, если macOS предупреждает о неизвестном разработчике.
