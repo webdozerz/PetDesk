@@ -566,14 +566,28 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
 
     private func startInput() {
         if input.start() { inputStarted(); return }
-        // Permission not granted yet: keep trying quietly, it starts working once the user flips the switch.
+        // Permission not granted yet: keep trying quietly until the user flips the switch.
         guard retryTimer == nil else { return }
         let timer = Timer(timeInterval: 2, repeats: true) { [weak self] _ in
             guard let self else { return }
-            if self.input.start() { self.inputStarted() }
+            if self.input.start() {
+                self.inputStarted()
+                // macOS creates the listener for a permission granted while the app runs, but delivers
+                // key presses to it only after a relaunch.
+                self.relaunch()
+            }
         }
         RunLoop.main.add(timer, forMode: .common)
         retryTimer = timer
+    }
+
+    private func relaunch() {
+        let config = NSWorkspace.OpenConfiguration()
+        config.createsNewApplicationInstance = true
+        NSWorkspace.shared.openApplication(at: Bundle.main.bundleURL, configuration: config) { _, error in
+            guard error == nil else { return }
+            DispatchQueue.main.async { NSApp.terminate(nil) }
+        }
     }
 
     private func inputStarted() {
@@ -595,7 +609,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
                 InfoPoint(symbol: "minus.circle.fill", tint: .red, title: String(localized: "Удали PetDesk из списка"),
                           text: String(localized: "В «Мониторинге ввода» выдели PetDesk и нажми «−» под списком.")),
                 InfoPoint(symbol: "checkmark.circle.fill", tint: .green, title: String(localized: "Разреши заново"),
-                          text: String(localized: "Вернись в меню питомца, выбери «Разрешить реакцию на клавиатуру…» и включи переключатель в запросе.")),
+                          text: String(localized: "Вернись в меню питомца, выбери «Разрешить реакцию на клавиатуру…» и включи переключатель в запросе. Я сам перезапущусь и начну реагировать.")),
             ],
             primary: String(localized: "Открыть настройки"),
             secondary: String(localized: "Позже")),

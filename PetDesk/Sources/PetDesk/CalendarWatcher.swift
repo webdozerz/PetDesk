@@ -24,8 +24,7 @@ final class CalendarWatcher {
     private var dismissed: Set<String> = []
 
     static var hasAccess: Bool {
-        if #available(macOS 14.0, *) { return EKEventStore.authorizationStatus(for: .event) == .fullAccess }
-        return EKEventStore.authorizationStatus(for: .event) == .authorized
+        EKEventStore.authorizationStatus(for: .event) == .fullAccess
     }
 
     static var wasDenied: Bool {

@@ -316,12 +316,12 @@
         }
       }
     },
-    "Вернись в меню питомца, выбери «Разрешить реакцию на клавиатуру…» и включи переключатель в запросе.": {
+    "Вернись в меню питомца, выбери «Разрешить реакцию на клавиатуру…» и включи переключатель в запросе. Я сам перезапущусь и начну реагировать.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Back in the pet’s menu, choose “Allow Keyboard Reactions…” and turn on the switch in the prompt."
+            "value": "Back in the pet’s menu, choose “Allow Keyboard Reactions…” and turn on the switch in the prompt. I’ll restart myself and start reacting."
           }
         }
       }
