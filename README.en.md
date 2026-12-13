@@ -72,7 +72,7 @@ Starting with 1.1.0 PetDesk updates itself. On the second launch it asks whether
 
 On first launch macOS asks for **Input Monitoring** (System Settings → Privacy & Security → Input Monitoring). Without it the pet still lives on your desktop but does not react to typing.
 
-Because releases are not signed with a Developer ID, macOS treats every new version as a different app: **after each update remove PetDesk from the Input Monitoring list with "−"** and allow it again when the new version asks.
+Since 1.1.2 every release is signed with the same certificate, and the permission survives updates. Versions 1.0–1.1.1 were signed without one, so after updating from them to 1.1.2 macOS forgets the permission once, even though the PetDesk switch stays on. The pet tells you what to do: **remove PetDesk from the Input Monitoring list with "−"**, then choose "Allow Keyboard Reactions…" in the pet's menu.
 
 ## Build from source
 
@@ -122,6 +122,16 @@ gh secret set SPARKLE_ED_PRIVATE_KEY < sparkle-key.txt && rm sparkle-key.txt
 ```
 
 Never lose or replace the key: installed copies accept only updates signed with it. Keep a backup, for example in a password manager.
+
+The certificate the app itself is signed with is also created once. macOS ties the Input Monitoring permission to the signature: with one certificate for every release it survives updates, and without it CI signs the release ad-hoc and every update resets the permission.
+
+```bash
+./PetDesk/tools/make-signing-cert.sh ~/petdesk-signing
+base64 -i ~/petdesk-signing/signing.p12 | gh secret set SIGNING_CERT_P12
+gh secret set SIGNING_CERT_PASSWORD < ~/petdesk-signing/signing.password
+```
+
+Never replace the certificate either: a release signed with another one resets the permission for everyone again. Keep `signing.p12` and its password, for example in a password manager, and delete the folder.
 
 #### Building the DMG by hand
 

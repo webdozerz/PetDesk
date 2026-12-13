@@ -2,6 +2,7 @@
 # Builds build/PetDesk.app (sandboxed, signed).
 # Signing: SIGN_ID env var, else the first "Apple Development" identity, else ad-hoc.
 # SIGN_TIMESTAMP=1 adds a secure timestamp (required for notarization, see release.sh).
+# SIGN_RUNTIME=0 leaves out the hardened runtime (for a self-signed certificate, see tools/make-signing-cert.sh).
 # With ad-hoc signing macOS asks for Input Monitoring again after every rebuild.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -42,6 +43,8 @@ rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/PetDesk"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
+# Rendered by `PetDesk --export-icon AppIcon.iconset`, then `iconutil -c icns AppIcon.iconset -o Resources/AppIcon.icns`.
+cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 [ -d Resources/Pets ] && cp -R Resources/Pets "$APP/Contents/Resources/Pets"
 cp -R "$INTENTS/out/Metadata.appintents" "$APP/Contents/Resources/"
 
@@ -63,10 +66,11 @@ TIMESTAMP=--timestamp=none
 SPARKLE="$APP/Contents/Frameworks/Sparkle.framework"
 mkdir -p "$APP/Contents/Frameworks"
 ditto "$(dirname "$BIN")/Sparkle.framework" "$SPARKLE"
-# Hardened runtime (needed for notarization) turns on library validation, and that rejects an ad-hoc
-# signed framework: an ad-hoc build is signed without it.
+# Hardened runtime (needed for notarization) turns on library validation, and that accepts a framework
+# only from the app's own Apple team: an ad-hoc build, and one signed with a self-signed certificate
+# (SIGN_RUNTIME=0, as CI does), are signed without it.
 RUNTIME=(--options runtime)
-[ "$ID" = - ] && RUNTIME=()
+{ [ "$ID" = - ] || [ "${SIGN_RUNTIME:-1}" = 0 ]; } && RUNTIME=()
 SIGN=(codesign --force ${RUNTIME[@]+"${RUNTIME[@]}"} "$TIMESTAMP" --sign "$ID")
 "${SIGN[@]}" "$SPARKLE/Versions/B/XPCServices/Installer.xpc"
 "${SIGN[@]}" --preserve-metadata=entitlements "$SPARKLE/Versions/B/XPCServices/Downloader.xpc"

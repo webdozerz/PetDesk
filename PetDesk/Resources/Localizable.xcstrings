@@ -113,6 +113,16 @@
     "fish": {
       "shouldTranslate": false
     },
+    "macOS сбросила разрешение «Мониторинг ввода» после обновления. Переключатель у PetDesk при этом может выглядеть включённым.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS reset the Input Monitoring permission after the update. The PetDesk switch may still look on."
+          }
+        }
+      }
+    },
     "zsh": {
       "shouldTranslate": false
     },
@@ -246,6 +256,16 @@
         }
       }
     },
+    "В «Мониторинге ввода» выдели PetDesk и нажми «−» под списком.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Input Monitoring, select PetDesk and click “−” below the list."
+          }
+        }
+      }
+    },
     "В потоке сегодня %@": {
       "localizations": {
         "en": {
@@ -292,6 +312,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Valentine"
+          }
+        }
+      }
+    },
+    "Вернись в меню питомца, выбери «Разрешить реакцию на клавиатуру…» и включи переключатель в запросе.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back in the pet’s menu, choose “Allow Keyboard Reactions…” and turn on the switch in the prompt."
           }
         }
       }
@@ -1777,6 +1807,16 @@
         }
       }
     },
+    "Разреши заново": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow it again"
+          }
+        }
+      }
+    },
     "Разрешите доступ PetDesk": {
       "localizations": {
         "en": {
@@ -2338,6 +2378,16 @@
         }
       }
     },
+    "Удали PetDesk из списка": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove PetDesk from the list"
+          }
+        }
+      }
+    },
     "Удивление": {
       "localizations": {
         "en": {
@@ -2464,6 +2514,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "I'm proud of you"
+          }
+        }
+      }
+    },
+    "Я перестал видеть, что ты печатаешь": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I can no longer see you typing"
           }
         }
       }

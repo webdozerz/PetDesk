@@ -3,6 +3,7 @@ import AppKit
 /// Offline rendering of the pets:
 /// - `PetDesk --preview out.png` — every pet in every state in one image (for checking the art).
 /// - `PetDesk --export-sprites dir` — transparent PNG per pet and state, plus one sheet per pet.
+/// - `PetDesk --export-icon AppIcon.iconset` — the app icon in every size `iconutil` expects.
 enum PreviewRenderer {
     static var states: [(name: String, pose: Pose)] {
         var list: [(String, Pose)] = [("idle", Pose())]
@@ -265,6 +266,61 @@ enum PreviewRenderer {
         cg.saveGState()
         cg.translateBy(x: origin.x, y: origin.y)
         cg.scaleBy(x: scale, y: scale)
+        PetRenderer.draw(pet, pose: pose)
+        cg.restoreGState()
+    }
+
+    /// The app icon: the first built-in pet on a rounded tile, laid out on the macOS icon grid
+    /// (an 824 pt tile with a 185 pt corner radius inside a 1024 pt canvas, the rest left for the shadow).
+    static func renderIcon(to dir: String) {
+        let pet = PetLibrary.loadAll()[0]
+        let url = URL(fileURLWithPath: dir, isDirectory: true)
+        try? FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+        for points in [16, 32, 128, 256, 512] {
+            for scale in [1, 2] {
+                let side = CGFloat(points * scale)
+                let suffix = scale == 2 ? "@2x" : ""
+                let png = image(size: CGSize(width: side, height: side)) { cg in
+                    cg.scaleBy(x: side / 1024, y: side / 1024)
+                    drawIcon(pet, cg: cg)
+                }
+                try? png?.write(to: url.appendingPathComponent("icon_\(points)x\(points)\(suffix).png"))
+            }
+        }
+    }
+
+    private static func drawIcon(_ pet: Pet, cg: CGContext) {
+        let tile = CGRect(x: 100, y: 92, width: 824, height: 824)
+        let shape = CGPath(roundedRect: tile, cornerWidth: 185, cornerHeight: 185, transform: nil)
+        cg.saveGState()
+        cg.setShadow(offset: CGSize(width: 0, height: 10), blur: 28, color: NSColor(white: 0, alpha: 0.35).cgColor)
+        cg.addPath(shape)
+        cg.setFillColor(NSColor.white.cgColor)
+        cg.fillPath()
+        cg.restoreGState()
+
+        cg.saveGState()
+        cg.addPath(shape)
+        cg.clip()
+        // Flipped context: the warm color sits at the top, the deeper one at the bottom.
+        let colors = [NSColor(srgbRed: 1.00, green: 0.86, blue: 0.62, alpha: 1).cgColor,
+                      NSColor(srgbRed: 0.98, green: 0.62, blue: 0.45, alpha: 1).cgColor] as CFArray
+        if let gradient = CGGradient(colorsSpace: CGColorSpace(name: CGColorSpace.sRGB), colors: colors, locations: [0, 1]) {
+            cg.drawLinearGradient(gradient, start: CGPoint(x: 0, y: tile.minY), end: CGPoint(x: 0, y: tile.maxY), options: [])
+        }
+        // A soft floor under the pet.
+        cg.setFillColor(NSColor(white: 0, alpha: 0.10).cgColor)
+        cg.fillEllipse(in: CGRect(x: 262, y: 748, width: 500, height: 70))
+
+        // The art sits in the lower part of its canvas: the headroom above it is left out.
+        let canvas = PetRenderer.canvas
+        let source = CGRect(x: 0, y: PetRenderer.headroom, width: canvas.width, height: canvas.height - PetRenderer.headroom)
+        let scale: CGFloat = 640 / source.width
+        cg.translateBy(x: 512 - source.width * scale / 2, y: 800 - source.height * scale)
+        cg.scaleBy(x: scale, y: scale)
+        cg.translateBy(x: -source.minX, y: -source.minY)
+        var pose = Pose()
+        pose.look = CGPoint(x: 0, y: 0.2)
         PetRenderer.draw(pet, pose: pose)
         cg.restoreGState()
     }

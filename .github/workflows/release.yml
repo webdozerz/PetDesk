@@ -4,6 +4,9 @@
 # CFBundleVersion (Sparkle compares the latter) and add "## X.Y.Z — date" to CHANGELOG.md.
 #
 # Secret SPARKLE_ED_PRIVATE_KEY: the private key that signs updates (generate_keys -x, see README).
+# Secrets SIGNING_CERT_P12 (base64) and SIGNING_CERT_PASSWORD: the certificate the app is signed with
+# (PetDesk/tools/make-signing-cert.sh). One certificate for every release keeps the Input Monitoring
+# permission across updates; without them the release is signed ad-hoc and every update loses it.
 name: Release
 
 on:
@@ -72,9 +75,34 @@ jobs:
           key=$(/usr/libexec/PlistBuddy -c 'Print SUPublicEDKey' PetDesk/Resources/Info.plist)
           [ -n "$key" ] || { echo "SUPublicEDKey in Info.plist is empty: the app would never update"; exit 1; }
           [ -n "$SPARKLE_ED_PRIVATE_KEY" ] || { echo "Secret SPARKLE_ED_PRIVATE_KEY is not set"; exit 1; }
-      # No Developer ID in CI: release.sh signs ad-hoc and skips notarization.
+      - name: Signing certificate
+        id: signing
+        env:
+          SIGNING_CERT_P12: ${{ secrets.SIGNING_CERT_P12 }}
+          SIGNING_CERT_PASSWORD: ${{ secrets.SIGNING_CERT_PASSWORD }}
+        run: |
+          if [ -z "$SIGNING_CERT_P12" ]; then
+            echo "::warning::Secret SIGNING_CERT_P12 is not set: the release is signed ad-hoc and every update loses the Input Monitoring permission"
+            echo "id=-" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          keychain_password=$(openssl rand -base64 24)
+          printf '%s' "$SIGNING_CERT_P12" | base64 --decode > "$RUNNER_TEMP/signing.p12"
+          security create-keychain -p "$keychain_password" "$keychain"
+          security set-keychain-settings -lut 3600 "$keychain"
+          security unlock-keychain -p "$keychain_password" "$keychain"
+          security import "$RUNNER_TEMP/signing.p12" -k "$keychain" -P "$SIGNING_CERT_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$keychain_password" "$keychain" > /dev/null
+          security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
+          rm "$RUNNER_TEMP/signing.p12"
+          # A self-signed certificate is not trusted, so find-identity is asked without -v; it is named by its hash.
+          id=$(security find-identity -p codesigning "$keychain" | awk '/\)/ {print $2; exit}')
+          [ -n "$id" ] || { echo "No signing identity in SIGNING_CERT_P12"; exit 1; }
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+      # No Developer ID in CI: release.sh skips notarization.
       - name: DMG
-        run: SIGN_ID=- ./PetDesk/release.sh
+        run: SIGN_ID="${{ steps.signing.outputs.id }}" SIGN_RUNTIME=0 SKIP_NOTARIZE=1 ./PetDesk/release.sh
       - name: appcast.xml signed with the update key
         env:
           SPARKLE_ED_PRIVATE_KEY: ${{ secrets.SPARKLE_ED_PRIVATE_KEY }}

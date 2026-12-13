@@ -13,6 +13,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
         static let flowDay = "flowDay", flowToday = "flowToday", flowBest = "flowBest"
         static let seasons = "seasons", firstSeen = "firstSeen", greetedDay = "greetedDay", giftOpenedDay = "giftOpenedDay"
         static let quitByUser = "quitByUser"
+        /// The key press listener has worked at least once: losing it later means macOS dropped the permission.
+        static let inputGranted = "inputGranted"
+        /// Set from 1.1.2 on: without it the app was updated from an older version, which did not keep `inputGranted`.
+        static let launchedVersion = "launchedVersion"
     }
     private typealias Size = PetSize
 
@@ -153,10 +157,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
         if flag(Key.callQuiet) { calls.start() }
 
         if defaults.bool(forKey: Key.onboarded) {
+            let updatedFromOld = defaults.string(forKey: Key.launchedVersion) == nil
+            let lost = !input.start() && (defaults.bool(forKey: Key.inputGranted) || updatedFromOld)
             startInput()
+            if lost { DispatchQueue.main.async { self.showInputAccessLost() } }
         } else {
             DispatchQueue.main.async { self.showOnboarding() }
         }
+        defaults.set(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "",
+                     forKey: Key.launchedVersion)
         // After launch: it may show an alert about an update that did not install.
         DispatchQueue.main.async { self.updater.start() }
     }
@@ -556,15 +565,41 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
     // MARK: - Input permission
 
     private func startInput() {
-        if input.start() { retryTimer?.invalidate(); retryTimer = nil; return }
+        if input.start() { inputStarted(); return }
         // Permission not granted yet: keep trying quietly, it starts working once the user flips the switch.
         guard retryTimer == nil else { return }
         let timer = Timer(timeInterval: 2, repeats: true) { [weak self] _ in
             guard let self else { return }
-            if self.input.start() { self.retryTimer?.invalidate(); self.retryTimer = nil }
+            if self.input.start() { self.inputStarted() }
         }
         RunLoop.main.add(timer, forMode: .common)
         retryTimer = timer
+    }
+
+    private func inputStarted() {
+        retryTimer?.invalidate()
+        retryTimer = nil
+        defaults.set(true, forKey: Key.inputGranted)
+    }
+
+    /// The pet listened to the keyboard before and cannot now. macOS ties the permission to the app's signature,
+    /// and when a new version is signed differently it keeps the old entry: the switch in System Settings
+    /// still looks on, and asking again shows no prompt. Only removing the entry lets the app ask anew.
+    private func showInputAccessLost() {
+        defaults.set(false, forKey: Key.inputGranted)
+        InfoWindowController.show(InfoContent(
+            hero: .icon("keyboard.fill", .orange),
+            title: String(localized: "Я перестал видеть, что ты печатаешь"),
+            subtitle: String(localized: "macOS сбросила разрешение «Мониторинг ввода» после обновления. Переключатель у PetDesk при этом может выглядеть включённым."),
+            points: [
+                InfoPoint(symbol: "minus.circle.fill", tint: .red, title: String(localized: "Удали PetDesk из списка"),
+                          text: String(localized: "В «Мониторинге ввода» выдели PetDesk и нажми «−» под списком.")),
+                InfoPoint(symbol: "checkmark.circle.fill", tint: .green, title: String(localized: "Разреши заново"),
+                          text: String(localized: "Вернись в меню питомца, выбери «Разрешить реакцию на клавиатуру…» и включи переключатель в запросе.")),
+            ],
+            primary: String(localized: "Открыть настройки"),
+            secondary: String(localized: "Позже")),
+            onPrimary: { InputMonitor.openSystemSettings() })
     }
 
     private func showOnboarding() {

@@ -17,6 +17,10 @@ if let i = CommandLine.arguments.firstIndex(of: "--preview-menu"), i + 1 < Comma
     MainActor.assumeIsolated { MenuHeaderView.renderPreview(to: CommandLine.arguments[i + 1]) }
     exit(0)
 }
+if let i = CommandLine.arguments.firstIndex(of: "--export-icon"), i + 1 < CommandLine.arguments.count {
+    PreviewRenderer.renderIcon(to: CommandLine.arguments[i + 1])
+    exit(0)
+}
 if CommandLine.arguments.contains("--agent-prompt") {
     print(AgentSetup.prompt)
     exit(0)
