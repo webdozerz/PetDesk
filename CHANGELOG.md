@@ -4,6 +4,20 @@
 
 Each version's section becomes the GitHub release text and the update window in the app: Russian first, then English.
 
+## Unreleased
+
+- Котик Уголёк стал милее: белые мордочка, грудка и лапки, нос-сердечко, ошейник с колокольчиком, глаза побольше и мягкие уши.
+- У Уголька появились кошачьи повадки: в паузах месит клавиатуру, мурчит, когда его гладят, медленно моргает курсору рядом, наклоняет голову на новости, а зрачки расширяются, когда курсор близко.
+- Питомец держит файлы с полки в лапке и протягивает их, когда подносишь курсор.
+- В своих питомцах можно задать `socks`, `eyeSize`, `softEars`, `collar`, `catHabits` и нос `heart`.
+
+**English**
+
+- Ugolek the cat is cuter: a white muzzle, chest and paws, a heart nose, a collar with a bell, bigger eyes and soft ears.
+- Ugolek has cat habits: kneads the keyboard in pauses, purrs when petted, slow-blinks at a nearby cursor, tilts its head at news, and its pupils widen when the cursor comes close.
+- The pet holds files from the shelf in its paw and holds them out when the cursor comes near.
+- Your own pets can have `socks`, `eyeSize`, `softEars`, `collar`, `catHabits` and a `heart` nose.
+
 ## 1.1.5 — 2026-12-13
 
 - Новый питомец — енотик Тоша: серый, с тёмной маской вокруг глаз и полосатым хвостом.

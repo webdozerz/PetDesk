@@ -22,7 +22,7 @@ final class PreviewStageView: NSView {
         }
     }
 
-    var pet: Pet = PetLibrary.loadAll()[0] { didSet { needsDisplay = true } }
+    var pet: Pet = PetLibrary.loadAll()[0] { didSet { brain.catHabits = pet.catHabits; needsDisplay = true } }
     var background: Background = .light { didSet { needsDisplay = true } }
     /// No background at all: the pet stands on whatever is behind the view.
     var transparent = false { didSet { needsDisplay = true } }
@@ -54,6 +54,7 @@ final class PreviewStageView: NSView {
 
     private func makeBrain() -> PetBrain {
         let b = PetBrain()
+        b.catHabits = pet.catHabits
         b.vitals = vitals
         b.season = season
         b.sleepAfter = .infinity

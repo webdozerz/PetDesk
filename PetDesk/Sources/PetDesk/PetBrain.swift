@@ -78,6 +78,20 @@ final class PetBrain {
     private var squeezeUntil: TimeInterval = -10
     private var nextBlep: TimeInterval = 0
 
+    // Cat habits: kneading, a slow blink, a head tilt, purring, wide pupils
+    /// Set for pets with `catHabits`.
+    var catHabits = false
+    private var kneadStart: TimeInterval = -10
+    private var kneadUntil: TimeInterval = -10
+    private var nextKnead: TimeInterval = 0
+    private var slowBlinkAt: TimeInterval = -10
+    private var nextSlowBlink: TimeInterval = 0
+    private var purr: CGFloat = 0
+    private var nextPurrMark: TimeInterval = 0
+    private var dilate: CGFloat = 0
+    /// The paw with the held file reaches out to a cursor nearby.
+    private var offer: CGFloat = 0
+
     // Typing streak
     private static let comboGap: TimeInterval = 2
     private static let comboShownFrom = 20
@@ -509,7 +523,13 @@ final class PetBrain {
             || t < danceUntil || (speech.map { t < $0.until + 0.4 } ?? false) || t - meetingAt < 0.6
             || groove > 0.01 || musicPlaying || abs(flow - (inFlow ? 1 : 0)) > 0.01
             || season == .newYearNight
+            || t < kneadUntil + 0.3 || t - slowBlinkAt < 2.3 || purr > 0.01 || t - curiousAt < 1.9
+            || abs(offer - wantOffer) > 0.01 || offer > 0.01
     }
+
+    /// When the pet last heard news (a surprise or something copied): a cat tilts its head at it.
+    private var curiousAt: TimeInterval { catHabits ? max(surpriseAt, copyAt) : -10 }
+    private var wantOffer: CGFloat = 0
 
     /// `pointer` is the mouse position relative to the pet's head, in points, y up.
     func pose(pointer: CGPoint, systemIdle: TimeInterval) -> Pose {
@@ -549,6 +569,12 @@ final class PetBrain {
         approach(&heat, wantHeat, rate: wantHeat > heat ? 4 : 1.2, dt)
         peakHeat = max(peakHeat, heat)
 
+        // Holding a file, the pet reaches it out to a cursor that comes close.
+        let pointerNear = hypot(pointer.x, pointer.y) < 150
+        wantOffer = shelf != nil && meeting == nil && !passwordGuard && sleep < 0.5 && !shelfHover
+            && pointerNear && t - lastKeyAt > 1.2 && t >= drumUntil && t >= danceUntil ? 1 : 0
+        approach(&offer, wantOffer, rate: 7, dt)
+
         // Gaze: down at the keys while typing, after the pointer while it moves,
         // at the agent's bubble now and then, otherwise relaxed and slightly down.
         if hypot(pointer.x - lastPointer.x, pointer.y - lastPointer.y) > 2 { pointerMovedAt = t }
@@ -558,7 +584,7 @@ final class PetBrain {
             target = CGPoint(x: 0, y: -0.7)
         } else if t - lastKeyAt < 1.5 && lastKeyAt > pointerMovedAt {
             target = CGPoint(x: lastKeyLeft ? -0.3 : 0.3, y: 0.9)
-        } else if t - pointerMovedAt < 2.5 {
+        } else if t - pointerMovedAt < 2.5 || offer > 0.5 || (catHabits && pointerNear) {
             target = CGPoint(x: clamp(pointer.x / 220), y: clamp(-pointer.y / 220))
         } else if agent?.state == .working && sin(t * 0.5) > 0.4 {
             target = CGPoint(x: 0.8, y: -0.6)
@@ -713,7 +739,62 @@ final class PetBrain {
         let blepAge = blepUntil - t
         let blep: CGFloat = blepAge > 0 && typingNow ? CGFloat(min(1, min(blepAge, 0.9 - blepAge) / 0.12)) : 0
 
+        // Cat habits.
+        var kneadLeft: CGFloat = 0, kneadRight: CGFloat = 0, tilt: CGFloat = 0, slowBlink: CGFloat = 0
+        if catHabits {
+            let calm = sleep < 0.3 && happy < 0.5 && cover < 0.1 && !onCall && t >= drumUntil && t >= danceUntil
+            // Kneading the keyboard after a while without typing; a key press stops it.
+            if nextKnead == 0 { nextKnead = t + Double.random(in: 15...30) }
+            if lastKeyAt > kneadStart || !calm { kneadUntil = min(kneadUntil, t) }
+            if calm && t >= nextKnead && t - lastKeyAt > 8 && offer < 0.1 {
+                kneadStart = t
+                kneadUntil = t + Double.random(in: 3...5)
+                nextKnead = kneadUntil + Double.random(in: 30...70)
+            }
+            if t < kneadUntil + 0.3 {
+                let fade = CGFloat(min(1, min(t - kneadStart, kneadUntil + 0.3 - t) / 0.3))
+                let beat = CGFloat(sin((t - kneadStart) / 0.62 * .pi))
+                kneadLeft = max(0, beat) * fade * 0.85
+                kneadRight = max(0, -beat) * fade * 0.85
+                slowBlink = fade            // blissful closed eyes
+            }
+            // A slow blink, the cat's "I trust you", at a cursor resting near the head.
+            if calm && pointerNear && t - pointerMovedAt > 1.5 && t - lastKeyAt > 2 && t >= nextSlowBlink {
+                if nextSlowBlink > 0 { slowBlinkAt = t }
+                nextSlowBlink = t + Double.random(in: 5...9)
+            }
+            let blinkAge = t - slowBlinkAt
+            if blinkAge < 2.2 {
+                let k = blinkAge < 0.7 ? blinkAge / 0.7 : blinkAge < 1.4 ? 1 : 1 - (blinkAge - 1.4) / 0.8
+                slowBlink = max(slowBlink, CGFloat(k * k * (3 - 2 * k)))
+            }
+            // A head tilt at news, to one side or the other.
+            let curiousAge = t - curiousAt
+            if curiousAge >= 0 && curiousAge < 1.8 && sleep < 0.5 {
+                let side: CGFloat = Int(curiousAt * 10) % 2 == 0 ? 1 : -1
+                tilt = side * CGFloat(sin(min(curiousAge / 1.8, 1) * .pi))
+            }
+            // Wide pupils for a cursor nearby, petting or a file on its way.
+            approach(&dilate, pointerNear || happy > 0.5 || shelfHover ? 1 : 0, rate: 4, dt)
+            // Purring while petted, with little "~" drifting up.
+            approach(&purr, happy > 0.5 ? 1 : 0, rate: 3, dt)
+            if purr > 0.5 && !onCall && t >= nextPurrMark {
+                nextPurrMark = t + 0.55
+                let left = Bool.random()
+                particles.append(Particle(kind: .note, x: left ? 44 : 116, y: 78, vx: left ? -14 : 14, vy: -32,
+                                          born: t, life: 1, color: NSColor(hex: "#C79BE8"), size: 1.15, text: "~"))
+            }
+        } else {
+            dilate = 0
+            purr = 0
+        }
+
         var p = Pose()
+        p.tilt = tilt
+        p.slowBlink = slowBlink
+        p.dilate = dilate
+        p.purr = purr
+        p.offer = offer
         p.earTwitch = twitch
         p.earPerk = earPerk
         p.blep = blep
@@ -722,8 +803,8 @@ final class PetBrain {
             p.surprise = CGFloat(surpriseAge < 0.12 ? surpriseAge / 0.12 : 1 - (surpriseAge - 0.12) / 0.88)
         }
         p.squeeze = t < squeezeUntil ? 1 : 0
-        p.leftPaw = hit(t - leftHitAt)
-        p.rightPaw = hit(t - rightHitAt)
+        p.leftPaw = max(hit(t - leftHitAt), kneadLeft)
+        p.rightPaw = max(hit(t - rightHitAt), kneadRight)
         p.cover = cover
         // A yawn: eyes shut and an "o" mouth.
         let yawn: CGFloat = yawnAge < 1.6 ? CGFloat(sin(yawnAge / 1.6 * .pi)) : 0

@@ -46,8 +46,9 @@ struct VectorPet {
         drawBody()
         drawNeck()
 
-        // Asleep, the head droops and tilts a little.
-        withTransform(around: CGPoint(x: hx, y: hy + 38), rotation: p.sleep * 0.07) {
+        // Asleep, the head droops and tilts a little; curious, it tilts to one side; purring, it trembles.
+        let tremble = p.purr * 0.006 * CGFloat(sin(p.time * 70))
+        withTransform(around: CGPoint(x: hx, y: hy + 38), rotation: p.sleep * 0.07 + p.tilt * 0.14 + tremble) {
             scaled(around: CGPoint(x: hx, y: hy + 38), by: 1 + Self.babyHead * youth) {
                 drawEars()
                 drawHood()
@@ -60,6 +61,7 @@ struct VectorPet {
             }
         }
 
+        drawCollar()
         drawDrawstrings()
         drawKeyboard()
         drawArms()
@@ -146,7 +148,8 @@ struct VectorPet {
                 verticalGradient(bellyRect, [belly, belly, belly.blended(withFraction: 0.12, of: shade) ?? belly], [0, 0.6, 1])
             }
             // Soft shadow under the head.
-            radialShadow(center: CGPoint(x: hx, y: hy + 40), radius: 50, alpha: isDark ? 0.6 : 0.4)
+            // A light chest on a dark pet (tuxedo) gets a lighter shadow, so it stays white.
+            radialShadow(center: CGPoint(x: hx, y: hy + 40), radius: 50, alpha: isDark ? (lightBelly ? 0.12 : 0.6) : 0.4)
         }
         stroke(path, line, 2.4)
     }
@@ -183,6 +186,40 @@ struct VectorPet {
         let lining = NSBezierPath(ovalIn: CGRect(x: hx - 50, y: hy - 2, width: 100, height: 49))
         lining.fill(with: trim)
         stroke(lining, line.withAlphaComponent(0.55), 1.4)
+    }
+
+    /// A collar under the chin with a little bell; the bell swings with the paws and trembles with a purr.
+    private func drawCollar() {
+        guard let color = spec.collar.map(NSColor.init(hex:)), spec.neck != true else { return }
+        let y = hy + 37 + Self.babyHead * youth * 2
+        let band = NSBezierPath()
+        band.move(to: CGPoint(x: hx - 25, y: y - 3))
+        band.curve(to: CGPoint(x: hx + 25, y: y - 3), controlPoint1: CGPoint(x: hx - 12, y: y + 5), controlPoint2: CGPoint(x: hx + 12, y: y + 5))
+        band.lineCapStyle = .round
+        band.lineWidth = 7.5
+        line.setStroke(); band.stroke()
+        band.lineWidth = 4.5
+        color.setStroke(); band.stroke()
+        // The bell hangs from the middle of the band and swings around its loop.
+        let top = CGPoint(x: hx, y: y + 2.5)
+        let swing = (p.leftPaw - p.rightPaw) * 0.35 + p.sway * 0.3 + p.purr * 0.08 * CGFloat(sin(p.time * 60))
+        withTransform(around: top, rotation: swing) {
+            let r: CGFloat = 4.6
+            let c = CGPoint(x: top.x, y: top.y + r + 0.5)
+            let gold = NSColor(hex: "#F7C948"), dark = NSColor(hex: "#A8740E")
+            let bell = NSBezierPath(ovalIn: CGRect(x: c.x - r, y: c.y - r, width: r * 2, height: r * 2))
+            clipped(to: bell) {
+                verticalGradient(bell.bounds, [NSColor(hex: "#FFE48A"), gold, dark], [0, 0.5, 1])
+            }
+            stroke(bell, line, 1.4)
+            // The slot and the ball at the bottom of the bell.
+            let slot = NSBezierPath()
+            slot.move(to: CGPoint(x: c.x - r * 0.6, y: c.y + 0.8))
+            slot.line(to: CGPoint(x: c.x + r * 0.6, y: c.y + 0.8))
+            stroke(slot, dark, 1.1)
+            NSBezierPath(ovalIn: CGRect(x: c.x - 1, y: c.y + 1.2, width: 2, height: 2)).fill(with: dark)
+            NSBezierPath(ovalIn: CGRect(x: c.x - r * 0.55, y: c.y - r * 0.65, width: 2.2, height: 1.6)).fill(with: NSColor.white.withAlphaComponent(0.85))
+        }
     }
 
     /// Two drawstrings with tips hanging from the hood.
@@ -310,13 +347,26 @@ struct VectorPet {
             switch spec.ears {
             case .pointy:
                 let base = CGPoint(x: hx + side * 30, y: hy - 26)
-                withTransform(around: base, rotation: earAngle(side)) {
+                let soft = spec.softEars == true
+                // Kitten ears: a little smaller and set apart.
+                withTransform(around: base, rotation: earAngle(side) + (soft ? side * 0.12 : 0)) {
+                scaled(around: base, by: soft ? 0.88 : 1) {
                     let ear = NSBezierPath()
                     ear.move(to: CGPoint(x: hx + side * 47, y: hy - 12))
-                    ear.curve(to: CGPoint(x: hx + side * 39, y: hy - 58),
-                              controlPoint1: CGPoint(x: hx + side * 46, y: hy - 30), controlPoint2: CGPoint(x: hx + side * 41, y: hy - 48))
-                    ear.curve(to: CGPoint(x: hx + side * 10, y: hy - 36),
-                              controlPoint1: CGPoint(x: hx + side * 33, y: hy - 52), controlPoint2: CGPoint(x: hx + side * 20, y: hy - 42))
+                    if soft {
+                        // The tip is a small round arc instead of a sharp point.
+                        ear.curve(to: CGPoint(x: hx + side * 41, y: hy - 53),
+                                  controlPoint1: CGPoint(x: hx + side * 46, y: hy - 30), controlPoint2: CGPoint(x: hx + side * 42, y: hy - 45))
+                        ear.curve(to: CGPoint(x: hx + side * 33, y: hy - 53),
+                                  controlPoint1: CGPoint(x: hx + side * 40, y: hy - 60), controlPoint2: CGPoint(x: hx + side * 36, y: hy - 58))
+                        ear.curve(to: CGPoint(x: hx + side * 10, y: hy - 36),
+                                  controlPoint1: CGPoint(x: hx + side * 28, y: hy - 48), controlPoint2: CGPoint(x: hx + side * 20, y: hy - 42))
+                    } else {
+                        ear.curve(to: CGPoint(x: hx + side * 39, y: hy - 58),
+                                  controlPoint1: CGPoint(x: hx + side * 46, y: hy - 30), controlPoint2: CGPoint(x: hx + side * 41, y: hy - 48))
+                        ear.curve(to: CGPoint(x: hx + side * 10, y: hy - 36),
+                                  controlPoint1: CGPoint(x: hx + side * 33, y: hy - 52), controlPoint2: CGPoint(x: hx + side * 20, y: hy - 42))
+                    }
                     ear.close()
                     ear.lineJoinStyle = .round
                     fillStroke(ear, body, line, width: 2.4)
@@ -332,6 +382,7 @@ struct VectorPet {
                                 controlPoint1: CGPoint(x: hx + side * 39, y: hy - 32), controlPoint2: CGPoint(x: hx + side * 38, y: hy - 42))
                     earIn.line(to: CGPoint(x: hx + side * 19, y: hy - 33))
                     earIn.close()
+                    earIn.lineJoinStyle = .round
                     earIn.fill(with: inner.withAlphaComponent(0.9))
                     // Fur tufts at the base of the ear.
                     for k in 0..<3 {
@@ -341,6 +392,7 @@ struct VectorPet {
                         tuft.line(to: CGPoint(x: x0 + side * 4, y: hy - 40 + CGFloat(k) * 2))
                         stroke(tuft, (spec.rim.map(NSColor.init(hex:)) ?? NSColor.white).withAlphaComponent(0.55), 1.2)
                     }
+                }
                 }
             case .none:
                 break
@@ -402,6 +454,14 @@ struct VectorPet {
     }
     /// Radius of the white eyeball in an eye bump.
     private let ball: CGFloat = 16.5
+    private var lightBelly: Bool {
+        guard let b = belly.usingColorSpace(.sRGB) else { return false }
+        return (b.redComponent + b.greenComponent + b.blueComponent) / 3 > 0.6
+    }
+    private var lightMuzzle: Bool {
+        guard let m = spec.muzzle.map(NSColor.init(hex:))?.usingColorSpace(.sRGB) else { return false }
+        return (m.redComponent + m.greenComponent + m.blueComponent) / 3 > 0.6
+    }
     private var noseStyle: PetSpec.NoseStyle { spec.nose ?? (spec.ears == .round ? .button : .small) }
 
     private func drawMuzzle() {
@@ -491,11 +551,13 @@ struct VectorPet {
 
     private func drawEyes() {
         // Bigger eyes for a younger pet, centered between the two.
-        scaled(around: CGPoint(x: hx, y: eyeCenter(1).y), by: 1 + 0.14 * youth) { drawEyePair() }
+        // Scaling around the point between the eyes also sets bigger eyes a little wider apart.
+        scaled(around: CGPoint(x: hx, y: eyeCenter(1).y), by: (1 + 0.14 * youth) * (spec.eyeSize ?? 1)) { drawEyePair() }
     }
 
     private func drawEyePair() {
-        let closed = max(p.blink, p.sleep, p.cover > 0.3 ? 1 : 0)
+        // A slow blink ends in calm closed eyes rather than a heavy-lidded stare.
+        let closed = max(p.blink, p.sleep, p.cover > 0.3 ? 1 : 0, p.slowBlink > 0.85 ? 1 : 0)
         let eyeDark = NSColor(hex: "#2B1D18")
         let onMask = spec.mask != nil
         let lineColor = spec.eyes == .cat ? NSColor(hex: spec.iris ?? "#F2D44E") : (isDark || onMask ? NSColor.white : eyeDark)
@@ -556,8 +618,8 @@ struct VectorPet {
                     stroke(NSBezierPath(ovalIn: eyeOval.insetBy(dx: -1, dy: -1)), NSColor(hex: "#8A6A10").withAlphaComponent(0.6), 3)
                 }
                 pupilCenter = CGPoint(x: ex + lx * 3, y: ey + ly * 2.4)
-                // Big round-ish pupils read as friendly; surprise makes them rounder still.
-                let ph = 16 * open, pw = 12.5 + p.surprise * 2
+                // Big round-ish pupils read as friendly; surprise and a close cursor widen them.
+                let ph = (16 + p.dilate * 2) * open, pw = 12.5 + p.surprise * 2 + p.dilate * 4
                 NSBezierPath(ovalIn: CGRect(x: pupilCenter.x - pw / 2, y: pupilCenter.y - ph / 2, width: pw, height: ph)).fill(with: NSColor(hex: "#120F16"))
             case .dot where bumps && spec.iris != nil:
                 // Big glossy eye: a dark iris that glows warmer toward the bottom, a big highlight and a small one.
@@ -598,7 +660,7 @@ struct VectorPet {
             // Upper lid: sly squint at rest, lower while looking down at the keys or typing hard.
             let restSquint = (spec.squint ?? 0) * (1 - p.happy) * (1 - p.surprise)
             // Only the pet's own resting squint: a lid while typing reads as sad or cross.
-            let lid = max(restSquint, p.drowsy * 0.45 * (1 - p.surprise))
+            let lid = max(restSquint, p.drowsy * 0.45 * (1 - p.surprise), p.slowBlink * 0.82)
             if lid > 0.01 {
                 let lidBox = bumps ? CGRect(x: ex - ball, y: ey - ball, width: ball * 2, height: ball * 2) : eyeOval
                 let cut = lidBox.minY + lidBox.height * lid
@@ -632,6 +694,16 @@ struct VectorPet {
             let color = spec.earTips != nil ? NSColor(hex: "#3A2418") : inner
             color.setStroke(); nose.stroke()
             nose.fill(with: color)
+        case .heart:
+            // A little pink heart, a shade darker at the edge.
+            let w: CGFloat = 6, top = noseY - 1.5, bottom = noseY + 6
+            let heart = NSBezierPath()
+            heart.move(to: CGPoint(x: hx, y: top + 2))
+            heart.curve(to: CGPoint(x: hx, y: bottom), controlPoint1: CGPoint(x: hx - 2, y: top - 2.5), controlPoint2: CGPoint(x: hx - w * 1.7, y: top + 1.5))
+            heart.curve(to: CGPoint(x: hx, y: top + 2), controlPoint1: CGPoint(x: hx + w * 1.7, y: top + 1.5), controlPoint2: CGPoint(x: hx + 2, y: top - 2.5))
+            heart.close()
+            fillStroke(heart, inner, inner.blended(withFraction: 0.35, of: line) ?? inner, width: 1.2)
+            NSBezierPath(ovalIn: CGRect(x: hx - 3.6, y: top + 0.4, width: 2.4, height: 1.6)).fill(with: NSColor.white.withAlphaComponent(0.7))
         case .dots:
             for side in [-1.0, 1.0] as [CGFloat] {
                 NSBezierPath(ovalIn: CGRect(x: hx + side * 5 - 1.5, y: hy + 2, width: 3, height: 2.4)).fill(with: line.withAlphaComponent(0.7))
@@ -643,7 +715,8 @@ struct VectorPet {
         let wideMouth = spec.mouth == .wide, smile = spec.mouth == .smile, grin = spec.mouth == .grin
         let my = wideMouth ? hy + 15 : (smile ? hy + 12 : grin ? hy + 13 : hy + (style == .button ? 27 : 23))
         let half: CGFloat = wideMouth ? 22 : grin ? 13 : 7
-        let mouthColor = isDark ? NSColor(hex: "#A49EB8") : line
+        // A dark pet with a light muzzle draws its mouth dark, so it reads on the muzzle.
+        let mouthColor = isDark ? (lightMuzzle ? NSColor(hex: "#4A4458") : NSColor(hex: "#A49EB8")) : line
         if p.surprise > 0.3 && p.happy < 0.5 {
             // A small "o".
             let o = NSBezierPath(ovalIn: CGRect(x: hx - 3.5, y: my - 1, width: 7, height: 4 + 5 * p.surprise))
@@ -790,13 +863,53 @@ struct VectorPet {
         }
     }
 
+    // MARK: - Held file
+
+    /// Where the right paw goes to hold a file out to the cursor.
+    private static let offerPaw = CGPoint(x: 139, y: 97)
+
+    /// How far the right paw reaches out with the file: 0 resting … 1 held out (the brain keeps it 0 while the eyes are covered).
+    private var reach: CGFloat { p.shelfIcon != nil && p.sign == nil ? ease(p.offer) : 0 }
+
+    /// The file the pet holds in its right paw, in the art space: its center, size and turn.
+    /// Resting, it leans against the paw on the keyboard; reaching out, it is lifted up to the cursor with a small bob.
+    static func heldFile(_ p: Pose) -> (center: CGPoint, size: CGFloat, rotation: CGFloat) {
+        let x = p.shelfIcon != nil ? p.offer : 0
+        let o = x * x * (3 - 2 * x)
+        let press = p.rightPaw * 3.5 * (1 - o)
+        let rest = CGPoint(x: 112, y: 102 + press)
+        let out = CGPoint(x: offerPaw.x + 2, y: offerPaw.y - 16 + CGFloat(sin(p.time * 2.4)) * 1.2 * o)
+        let center = CGPoint(x: rest.x + (out.x - rest.x) * o, y: rest.y + (out.y - rest.y) * o)
+        let size = (28 + 4 * o) * (1 + p.shelfPop * 0.25)
+        let rotation = -0.16 + 0.24 * o + CGFloat(sin(p.time * 1.4)) * 0.03
+        return (center, size, rotation)
+    }
+
+    private func drawHeldFile() {
+        guard let icon = p.shelfIcon, p.sign == nil else { return }
+        let held = Self.heldFile(p)
+        EffectsRenderer.drawHeldFile(icon, count: p.shelfCount, center: held.center, size: held.size, rotation: held.rotation)
+    }
+
     private func drawArms() {
         let c = ease(p.cover)
+        let holds = p.shelfIcon != nil && p.sign == nil
         for (side, press) in [(-1.0 as CGFloat, p.leftPaw), (1.0 as CGFloat, p.rightPaw)] {
-            if spec.wings == true { drawWing(side: side, press: press, cover: c); continue }
-            if bumps { drawFrogArm(side: side, press: press, cover: c); continue }
+            let o = side > 0 ? reach : 0
+            if spec.wings == true || bumps {
+                // A frog hand closes over the file; a wing tip holds it up in front.
+                if spec.wings == true {
+                    drawWing(side: side, press: press, cover: c, reach: o)
+                    if side > 0 && holds { drawHeldFile() }
+                } else {
+                    if side > 0 && holds { drawHeldFile() }
+                    drawFrogArm(side: side, press: press, cover: c, reach: o)
+                }
+                continue
+            }
             let shoulder = CGPoint(x: 80 + side * 29, y: 95 + p.breath * 0.5)
-            let rest = CGPoint(x: 80 + side * 23, y: 117 + press * 3.5)
+            let restOnKeys = CGPoint(x: 80 + side * 23, y: 117 + press * 3.5)
+            let rest = CGPoint(x: lerp(restOnKeys.x, Self.offerPaw.x, o), y: lerp(restOnKeys.y, Self.offerPaw.y, o))
             let eyePos = eyeCenter(side)
             let eye = CGPoint(x: eyePos.x - side, y: eyePos.y + 1)
             let center = CGPoint(x: lerp(rest.x, eye.x, c), y: lerp(rest.y, eye.y, c))
@@ -813,11 +926,13 @@ struct VectorPet {
             body.setStroke(); arm.stroke()
             // Blend the shoulder into the body instead of showing a round arm end.
             NSBezierPath(ovalIn: CGRect(x: shoulder.x - 7, y: shoulder.y - 7, width: 14, height: 14)).fill(with: body)
+            // The paw closes over the file it holds.
+            if side > 0 && holds { drawHeldFile() }
 
-            let w = lerp(23 + press * 3, 30, c)
-            let h = lerp(15 - press * 3, 27, c)
+            let w = lerp(23 + press * 3, 30, c) - 3 * o
+            let h = lerp(15 - press * 3, 27, c) + 2 * o
             let rect = CGRect(x: center.x - w / 2, y: center.y - h / 2, width: w, height: h)
-            fillStroke(NSBezierPath(ovalIn: rect), body, line, width: 2.2)
+            fillStroke(NSBezierPath(ovalIn: rect), spec.socks.map(NSColor.init(hex:)) ?? body, line, width: 2.2)
             if c < 0.5 {
                 // Toe beans peeking from the top of the paw.
                 for i in -1...1 {
@@ -840,10 +955,10 @@ struct VectorPet {
     /// Frog: a puffy sleeve (the hoodie's, if any) ending in a cuff, and a little hand
     /// with three spread fingers and round sticky tips. The fingers point at the keys,
     /// and turn up over the eyes for passwords.
-    private func drawFrogArm(side: CGFloat, press: CGFloat, cover c: CGFloat) {
+    private func drawFrogArm(side: CGFloat, press: CGFloat, cover c: CGFloat, reach o: CGFloat) {
         let sleeve = hoodie ?? body
         let shoulder = CGPoint(x: 80 + side * 29, y: 101 + p.breath * 0.5)
-        let rest = CGPoint(x: 80 + side * 25, y: 112 + press * 3)
+        let rest = CGPoint(x: lerp(80 + side * 25, Self.offerPaw.x, o), y: lerp(112 + press * 3, Self.offerPaw.y + 2, o))
         let eye = eyeCenter(side)
         let wrist = CGPoint(x: lerp(rest.x, eye.x + side * 2, c), y: lerp(rest.y, eye.y + 13, c))
         // At rest the hands tilt a little toward each other; sleeve, cuff and fingers share that angle.
@@ -918,9 +1033,9 @@ struct VectorPet {
     }
 
     /// A folded wing along the side of the body: the tip taps the keys and rises to the eyes for passwords.
-    private func drawWing(side: CGFloat, press: CGFloat, cover c: CGFloat) {
+    private func drawWing(side: CGFloat, press: CGFloat, cover c: CGFloat, reach o: CGFloat) {
         let base = CGPoint(x: 80 + side * 31, y: 88 + p.breath * 0.5)
-        let rest = CGPoint(x: 80 + side * 28, y: 121 + press * 3)
+        let rest = CGPoint(x: lerp(80 + side * 28, Self.offerPaw.x + 2, o), y: lerp(121 + press * 3, Self.offerPaw.y + 4, o))
         let eye = eyeCenter(side)
         let tip = CGPoint(x: lerp(rest.x, eye.x + side * 2, c), y: lerp(rest.y, eye.y + 4, c))
         let d = CGPoint(x: tip.x - base.x, y: tip.y - base.y)

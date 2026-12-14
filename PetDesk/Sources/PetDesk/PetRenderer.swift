@@ -18,6 +18,11 @@ struct Pose {
     var blep: CGFloat = 0         // 0…1 tongue tip out while concentrating
     var surprise: CGFloat = 0     // 0…1 wide eyes and an "o" mouth
     var squeeze: CGFloat = 0      // 0…1 eyes squeezed shut "> <" after a boop
+    var tilt: CGFloat = 0         // -1…1 head tilted to the left or right (curious)
+    var slowBlink: CGFloat = 0    // 0…1 lids slowly lowered: a cat's "kiss" at a resting cursor
+    var dilate: CGFloat = 0       // 0…1 pupils widened (cursor close, petting)
+    var purr: CGFloat = 0         // 0…1 purring: a fine tremble
+    var offer: CGFloat = 0        // 0…1 the paw holding a file reaches out to the cursor
 
     // Whole-body motion (applied to any kind of pet)
     var hop: CGFloat = 0          // points above the ground
@@ -79,6 +84,7 @@ enum PetRenderer {
     /// The pet with its effects, in canvas coordinates (the caller places the canvas inside the stage).
     static func drawScene(_ pet: Pet, pose p: Pose) {
         EffectsRenderer.keyboard = keyboardRect(for: pet)
+        if case .vector = pet.art { EffectsRenderer.handHoldsShelf = true } else { EffectsRenderer.handHoldsShelf = false }
         EffectsRenderer.drawBehind(p)
         if let cg = NSGraphicsContext.current?.cgContext {
             cg.saveGState()

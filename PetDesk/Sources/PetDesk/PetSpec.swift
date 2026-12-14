@@ -6,7 +6,7 @@ struct PetSpec: Codable, Equatable {
     enum EyeStyle: String, Codable { case cat, dot }
     enum EarStyle: String, Codable { case pointy, round, long, none }
     enum TailStyle: String, Codable { case long, puff, stub, bushy, curl, none }
-    enum NoseStyle: String, Codable { case small, button, beak, dots, none }
+    enum NoseStyle: String, Codable { case small, button, beak, dots, heart, none }
     enum MouthStyle: String, Codable { case cat, wide, smile, grin }
     enum KeyboardStyle: String, Codable { case graphite, wood, pastel, mint, cream, sky }
 
@@ -70,6 +70,17 @@ struct PetSpec: Codable, Equatable {
     var mask: String?
     /// Dark rings across the tail (bushy tail).
     var tailRings: String?
+    /// Color of the paws ("socks"), when they differ from the body (tuxedo cat).
+    var socks: String?
+    /// Eye size, 1 = default; bigger eyes also sit a little wider apart.
+    var eyeSize: CGFloat?
+    /// Kitten ears: a bit smaller, with rounded tips, set a little apart (pointy ears).
+    var softEars: Bool?
+    /// A collar in this color with a little bell under the chin.
+    var collar: String?
+    /// Cat habits: kneads the keyboard when idle, purrs when petted, slow-blinks at a cursor that rests nearby,
+    /// tilts its head at news, and its pupils widen when the cursor comes close.
+    var catHabits: Bool?
 
     /// Child proportions for the baby and teen stages (bigger head and eyes, shorter tail); on by default.
     var childLook: Bool?
@@ -147,6 +158,11 @@ struct StageLook: Codable, Equatable {
 /// A pet the user can pick: drawn in code from a `PetSpec`, or shown from PNG frames.
 struct Pet {
     enum Art { case vector(PetSpec), pixel(PixelSpec), sprite(SpriteSet) }
+    /// Kneads, purrs, slow-blinks and tilts its head (`PetSpec.catHabits`).
+    var catHabits: Bool {
+        if case .vector(let spec) = art { return spec.catHabits == true }
+        return false
+    }
     let id: String
     let name: String
     let art: Art
@@ -195,10 +211,12 @@ final class SpriteSet {
 enum PetLibrary {
     static let builtIn: [PetSpec] = [
         PetSpec(id: "ugolek", name: String(localized: "Котик Уголёк"),
-                body: "#24222B", belly: "#34313D", inner: "#E99AAE", outline: "#100E14",
+                body: "#24222B", belly: "#F4F1F6", inner: "#F29BB2", outline: "#100E14",
                 eyes: .cat, iris: "#F2D44E", ears: .pointy, tail: .long,
-                muzzle: "#3A3644", whiskers: true, cheeks: 0.35, cheekTufts: true, floppyEar: nil,
-                crookTail: true, squint: 0, rim: "#8C86A8", keyboard: .graphite),
+                muzzle: "#F4F1F6", whiskers: true, cheeks: 0.75, cheekTufts: true, floppyEar: nil,
+                crookTail: true, squint: 0, rim: "#8C86A8", keyboard: .graphite,
+                nose: .heart, blush: "#FF7FA6",
+                socks: "#F4F1F6", eyeSize: 1.12, softEars: true, collar: "#E8506A", catHabits: true),
         PetSpec(id: "ponchik", name: String(localized: "Мишка Пончик"),
                 body: "#D99A5B", belly: "#F6DDB5", inner: "#EFA0A8", outline: "#6B3E1C",
                 eyes: .dot, iris: nil, ears: .round, tail: .stub,

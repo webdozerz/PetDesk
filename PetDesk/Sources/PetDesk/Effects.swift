@@ -235,7 +235,7 @@ enum EffectsRenderer {
         follow(p, anchor: CGPoint(x: 113, y: 30)) {
             if let badge = p.agent { drawAgentBubble(badge, time: p.time) }
         }
-        if let icon = p.shelfIcon, p.sign == nil { drawShelf(icon, count: p.shelfCount, pose: p) }
+        if let icon = p.shelfIcon, p.sign == nil, !handHoldsShelf { drawShelf(icon, count: p.shelfCount, pose: p) }
         if let sign = p.sign { drawSign(sign, pose: p) }
         follow(p, anchor: CGPoint(x: 45, y: 28)) { if p.hush > 0.01 { drawHush(p) } }
         follow(p, anchor: CGPoint(x: 80, y: 28)) { if let text = p.speech { drawSpeech(text, pose: p) } }
@@ -384,19 +384,35 @@ enum EffectsRenderer {
     /// Where the held file sits, in canvas coordinates: on the right end of the keyboard,
     /// moving with the pet's size and hops.
     static func shelfRect(_ p: Pose) -> CGRect {
+        let h = PetRenderer.canvas.height, g = p.growth
+        if handHoldsShelf {
+            // Drawn pets hold the file in the right paw (see `VectorPet.heldFile`).
+            let held = VectorPet.heldFile(p)
+            let size = held.size + 6
+            let cx = 80 + (held.center.x - 80) * g
+            let cy = h - (h - (held.center.y + PetRenderer.headroom)) * g - p.hop
+            return CGRect(x: cx - size * g / 2, y: cy - size * g / 2, width: size * g, height: size * g)
+        }
         let size: CGFloat = 36
         let base = CGRect(x: keyboard.maxX - size + 4, y: keyboard.minY - size + 10, width: size, height: size)
-        let h = PetRenderer.canvas.height, g = p.growth
         let x = 80 + (base.minX - 80) * g
         let y = h - (h - base.minY) * g - p.hop
         return CGRect(x: x, y: y, width: size * max(g, 0.85), height: size * max(g, 0.85))
     }
 
+    /// The pet draws the file itself, in its paw (drawn pets); otherwise it sits on the keyboard.
+    static var handHoldsShelf = false
+
     private static func drawShelf(_ icon: NSImage, count: Int, pose p: Pose) {
         let rect = shelfRect(p)
-        let pop = 1 + p.shelfPop * 0.25
-        withTransform(at: CGPoint(x: rect.midX, y: rect.midY), rotation: -0.12 + CGFloat(sin(p.time * 1.4)) * 0.03, scale: pop) {
-            let r = CGRect(x: -rect.width / 2, y: -rect.height / 2, width: rect.width, height: rect.height)
+        drawHeldFile(icon, count: count, center: CGPoint(x: rect.midX, y: rect.midY), size: rect.width,
+                     rotation: -0.12 + CGFloat(sin(p.time * 1.4)) * 0.03, scale: 1 + p.shelfPop * 0.25)
+    }
+
+    /// A file icon with a soft shadow and, for several files, a red count badge.
+    static func drawHeldFile(_ icon: NSImage, count: Int, center: CGPoint, size: CGFloat, rotation: CGFloat, scale: CGFloat = 1) {
+        withTransform(at: center, rotation: rotation, scale: scale) {
+            let r = CGRect(x: -size / 2, y: -size / 2, width: size, height: size)
             if let cg = NSGraphicsContext.current?.cgContext {
                 cg.saveGState()
                 cg.setShadow(offset: CGSize(width: 0, height: 2), blur: 4, color: NSColor.black.withAlphaComponent(0.35).cgColor)

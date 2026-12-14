@@ -20,6 +20,13 @@ enum PreviewRenderer {
         p = Pose(); p.cover = 1; list.append(("password", p))
         p = Pose(); p.sleep = 1; p.time = 0.4; list.append(("sleep", p))
         p = Pose(); p.happy = 1; p.hearts = [(64, 0.2), (98, 0.55)]; list.append(("petted", p))
+        p = Pose(); p.tilt = 1; p.look = CGPoint(x: 0.4, y: -0.3); list.append(("curious", p))
+        p = Pose(); p.slowBlink = 0.6; list.append(("slow_blink", p))
+        p = Pose(); p.dilate = 1; p.look = CGPoint(x: 0.5, y: -0.2); list.append(("cursor_near", p))
+        let file = NSWorkspace.shared.icon(for: .pdf)
+        p = Pose(); p.shelfIcon = file; p.shelfCount = 3; list.append(("holds_file", p))
+        p = Pose(); p.shelfIcon = file; p.shelfCount = 3; p.offer = 1; p.dilate = 1; p.look = CGPoint(x: 0.8, y: -0.3)
+        list.append(("offers_file", p))
         return list
     }
 

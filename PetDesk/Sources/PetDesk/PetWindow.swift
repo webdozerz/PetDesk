@@ -22,7 +22,12 @@ final class PetWindow: NSPanel {
 }
 
 final class PetView: NSView, NSDraggingSource {
-    var pet: Pet { didSet { needsDisplay = true } }
+    var pet: Pet {
+        didSet {
+            brain.catHabits = pet.catHabits
+            needsDisplay = true
+        }
+    }
     let brain: PetBrain
     var contextMenu: NSMenu?
     /// Files the pet holds; dropping files on the pet adds them, dragging the held file out hands them over.
@@ -45,6 +50,7 @@ final class PetView: NSView, NSDraggingSource {
     init(pet: Pet, brain: PetBrain) {
         self.pet = pet
         self.brain = brain
+        brain.catHabits = pet.catHabits
         super.init(frame: CGRect(origin: .zero, size: PetRenderer.stage))
         let timer = Timer(timeInterval: 1.0 / 30, repeats: true) { [weak self] _ in self?.tick() }
         RunLoop.main.add(timer, forMode: .common)
