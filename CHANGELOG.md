@@ -7,16 +7,20 @@ Each version's section becomes the GitHub release text and the update window in 
 ## Unreleased
 
 - Котик Уголёк стал милее: белые мордочка, грудка и лапки, нос-сердечко, ошейник с колокольчиком, глаза побольше и мягкие уши.
-- У Уголька появились кошачьи повадки: в паузах месит клавиатуру, мурчит, когда его гладят, медленно моргает курсору рядом, наклоняет голову на новости, а зрачки расширяются, когда курсор близко.
+- У Уголька появились кошачьи повадки: в паузах месит клавиатуру, мурчит, когда его гладят, и медленно моргает курсору рядом.
 - Питомец держит файлы с полки в лапке и протягивает их, когда подносишь курсор.
-- В своих питомцах можно задать `socks`, `eyeSize`, `softEars`, `collar`, `catHabits` и нос `heart`.
+- Остальные питомцы тоже стали милее: у всех, кроме Кваки, глаза побольше; у Пончика бабочка и светлые лапки, у Зефира бантик и нос-сердечко, у Мочи голубой ошейник, у Гоши бабочка на шее, у Рыжика, Мочи и Тоши мягкие уши.
+- Все питомцы наклоняют голову на новости, а когда курсор рядом, их глаза становятся больше и блестят.
+- В своих питомцах можно задать `socks`, `eyeSize`, `softEars`, `collar`, `bowTie`, `hairBow`, `catHabits` и нос `heart`.
 
 **English**
 
 - Ugolek the cat is cuter: a white muzzle, chest and paws, a heart nose, a collar with a bell, bigger eyes and soft ears.
-- Ugolek has cat habits: kneads the keyboard in pauses, purrs when petted, slow-blinks at a nearby cursor, tilts its head at news, and its pupils widen when the cursor comes close.
+- Ugolek has cat habits: kneads the keyboard in pauses, purrs when petted and slow-blinks at a nearby cursor.
 - The pet holds files from the shelf in its paw and holds them out when the cursor comes near.
-- Your own pets can have `socks`, `eyeSize`, `softEars`, `collar`, `catHabits` and a `heart` nose.
+- The other pets are cuter too: bigger eyes for all but Kvaka; Ponchik has a bow tie and light paws, Zefir a hair bow and a heart nose, Mochi a blue collar, Gosha a bow tie on the neck, and Ryzhik, Mochi and Tosha soft ears.
+- Every pet tilts its head at news, and its eyes grow bigger and sparkle when the cursor is near.
+- Your own pets can have `socks`, `eyeSize`, `softEars`, `collar`, `bowTie`, `hairBow`, `catHabits` and a `heart` nose.
 
 ## 1.1.5 — 2026-12-13
 

@@ -78,7 +78,7 @@ final class PetBrain {
     private var squeezeUntil: TimeInterval = -10
     private var nextBlep: TimeInterval = 0
 
-    // Cat habits: kneading, a slow blink, a head tilt, purring, wide pupils
+    // Cat habits: kneading, a slow blink, purring
     /// Set for pets with `catHabits`.
     var catHabits = false
     private var kneadStart: TimeInterval = -10
@@ -527,8 +527,8 @@ final class PetBrain {
             || abs(offer - wantOffer) > 0.01 || offer > 0.01
     }
 
-    /// When the pet last heard news (a surprise or something copied): a cat tilts its head at it.
-    private var curiousAt: TimeInterval { catHabits ? max(surpriseAt, copyAt) : -10 }
+    /// When the pet last heard news (a surprise or something copied): it tilts its head at it.
+    private var curiousAt: TimeInterval { max(surpriseAt, copyAt) }
     private var wantOffer: CGFloat = 0
 
     /// `pointer` is the mouse position relative to the pet's head, in points, y up.
@@ -768,14 +768,6 @@ final class PetBrain {
                 let k = blinkAge < 0.7 ? blinkAge / 0.7 : blinkAge < 1.4 ? 1 : 1 - (blinkAge - 1.4) / 0.8
                 slowBlink = max(slowBlink, CGFloat(k * k * (3 - 2 * k)))
             }
-            // A head tilt at news, to one side or the other.
-            let curiousAge = t - curiousAt
-            if curiousAge >= 0 && curiousAge < 1.8 && sleep < 0.5 {
-                let side: CGFloat = Int(curiousAt * 10) % 2 == 0 ? 1 : -1
-                tilt = side * CGFloat(sin(min(curiousAge / 1.8, 1) * .pi))
-            }
-            // Wide pupils for a cursor nearby, petting or a file on its way.
-            approach(&dilate, pointerNear || happy > 0.5 || shelfHover ? 1 : 0, rate: 4, dt)
             // Purring while petted, with little "~" drifting up.
             approach(&purr, happy > 0.5 ? 1 : 0, rate: 3, dt)
             if purr > 0.5 && !onCall && t >= nextPurrMark {
@@ -785,9 +777,16 @@ final class PetBrain {
                                           born: t, life: 1, color: NSColor(hex: "#C79BE8"), size: 1.15, text: "~"))
             }
         } else {
-            dilate = 0
             purr = 0
         }
+        // Every pet tilts its head at news, to one side or the other.
+        let curiousAge = t - curiousAt
+        if curiousAge >= 0 && curiousAge < 1.8 && sleep < 0.5 && !passwordGuard {
+            let side: CGFloat = Int(curiousAt * 10) % 2 == 0 ? 1 : -1
+            tilt = side * CGFloat(sin(min(curiousAge / 1.8, 1) * .pi))
+        }
+        // Wide, shiny eyes for a cursor nearby, petting or a file on its way.
+        approach(&dilate, (pointerNear || happy > 0.5 || shelfHover) && sleep < 0.5 ? 1 : 0, rate: 4, dt)
 
         var p = Pose()
         p.tilt = tilt

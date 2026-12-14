@@ -57,11 +57,13 @@ struct VectorPet {
                 drawCowlick()
                 drawMuzzle()
                 drawFace()
+                drawHairBow()
                 drawSleepBubble()
             }
         }
 
         drawCollar()
+        drawBowTie()
         drawDrawstrings()
         drawKeyboard()
         drawArms()
@@ -186,6 +188,45 @@ struct VectorPet {
         let lining = NSBezierPath(ovalIn: CGRect(x: hx - 50, y: hy - 2, width: 100, height: 49))
         lining.fill(with: trim)
         stroke(lining, line.withAlphaComponent(0.55), 1.4)
+    }
+
+    /// A bow tie under the chin; a long-necked pet wears it on the neck.
+    private func drawBowTie() {
+        guard let color = spec.bowTie.map(NSColor.init(hex:)) else { return }
+        let y = spec.neck == true ? hy + 42 : hy + 40 + Self.babyHead * youth * 2
+        drawBow(at: CGPoint(x: hx, y: y), size: spec.neck == true ? 8 : 9.5, rotation: p.sway * 0.1, color: color)
+    }
+
+    /// A bow on the head by the left ear; it tilts and droops with the head.
+    private func drawHairBow() {
+        guard let color = spec.hairBow.map(NSColor.init(hex:)) else { return }
+        drawBow(at: CGPoint(x: hx - 26, y: hy - 33), size: 11, rotation: -0.4, color: color)
+    }
+
+    /// Two rounded loops with a knot in the middle, a fold line in each loop and a small shine.
+    private func drawBow(at c: CGPoint, size r: CGFloat, rotation: CGFloat, color: NSColor) {
+        withTransform(around: c, rotation: rotation) {
+            let fold = color.blended(withFraction: 0.25, of: line) ?? color
+            for side in [-1.0, 1.0] as [CGFloat] {
+                let loop = NSBezierPath()
+                loop.move(to: CGPoint(x: c.x + side * 1.5, y: c.y))
+                loop.curve(to: CGPoint(x: c.x + side * r, y: c.y + r * 0.55),
+                           controlPoint1: CGPoint(x: c.x + side * r * 0.3, y: c.y - r * 1.15), controlPoint2: CGPoint(x: c.x + side * r * 1.35, y: c.y - r * 0.75))
+                loop.curve(to: CGPoint(x: c.x + side * 1.5, y: c.y),
+                           controlPoint1: CGPoint(x: c.x + side * r * 0.7, y: c.y + r * 1.05), controlPoint2: CGPoint(x: c.x + side * r * 0.25, y: c.y + r * 0.6))
+                loop.close()
+                fillStroke(loop, color, line, width: 1.6)
+                let crease = NSBezierPath()
+                crease.move(to: CGPoint(x: c.x + side * 3, y: c.y))
+                crease.line(to: CGPoint(x: c.x + side * r * 0.62, y: c.y - r * 0.12))
+                stroke(crease, fold, 1.1)
+            }
+            let knot = NSBezierPath(roundedRect: CGRect(x: c.x - r * 0.3, y: c.y - r * 0.36, width: r * 0.6, height: r * 0.72),
+                                    xRadius: r * 0.22, yRadius: r * 0.22)
+            fillStroke(knot, color, line, width: 1.5)
+            NSBezierPath(ovalIn: CGRect(x: c.x - r * 0.78, y: c.y - r * 0.38, width: r * 0.32, height: r * 0.22))
+                .fill(with: NSColor.white.withAlphaComponent(0.7))
+        }
     }
 
     /// A collar under the chin with a little bell; the bell swings with the paws and trembles with a purr.
@@ -636,13 +677,14 @@ struct VectorPet {
                 }
                 if open > 0.5 {
                     let c = pupilCenter
-                    let big = 8.5 * (1 + p.surprise * 0.15)
+                    let big = 8.5 * (1 + p.surprise * 0.15 + p.dilate * 0.12)
                     NSBezierPath(ovalIn: CGRect(x: c.x - 1, y: c.y - 9.5, width: big, height: big)).fill(with: .white)
                     NSBezierPath(ovalIn: CGRect(x: c.x - 7.5, y: c.y + 2.5, width: 4.2, height: 4.2)).fill(with: NSColor.white.withAlphaComponent(0.95))
                     NSBezierPath(ovalIn: CGRect(x: c.x + 4.5, y: c.y + 4, width: 2, height: 2)).fill(with: NSColor.white.withAlphaComponent(0.7))
                 }
             case .dot:
-                let h = 17 * open * wide, w = 14 * wide
+                // A close cursor makes the eyes a touch bigger and shinier.
+                let h = 17 * open * wide * (1 + 0.07 * p.dilate), w = 14 * wide * (1 + 0.07 * p.dilate)
                 pupilCenter = CGPoint(x: ex + lx * 2.2, y: ey + ly * 1.8)
                 eyeOval = CGRect(x: pupilCenter.x - w / 2, y: pupilCenter.y - h / 2, width: w, height: h)
                 if onMask {
@@ -652,10 +694,15 @@ struct VectorPet {
                 NSBezierPath(ovalIn: eyeOval).fill(with: eyeDark)
             }
             if open > 0.5 && !(bumps && spec.iris != nil) {
-                // Two highlights: big upper-right, small lower-left.
+                // Two highlights: big upper-right, small lower-left; a close cursor makes them sparkle.
                 let c = pupilCenter
-                NSBezierPath(ovalIn: CGRect(x: c.x + 0.2, y: c.y - 6.6, width: 5.4, height: 5.4)).fill(with: .white)
-                NSBezierPath(ovalIn: CGRect(x: c.x - 4.4, y: c.y + 2.6, width: 2.6, height: 2.6)).fill(with: NSColor.white.withAlphaComponent(0.85))
+                let big = 5.4 + 1.2 * p.dilate, small = 2.6 + 0.8 * p.dilate
+                NSBezierPath(ovalIn: CGRect(x: c.x + 2.9 - big / 2, y: c.y - 3.9 - big / 2, width: big, height: big)).fill(with: .white)
+                NSBezierPath(ovalIn: CGRect(x: c.x - 3.1 - small / 2, y: c.y + 3.9 - small / 2, width: small, height: small)).fill(with: NSColor.white.withAlphaComponent(0.85))
+                if p.dilate > 0.05 {
+                    // A third tiny glint.
+                    NSBezierPath(ovalIn: CGRect(x: c.x - 4, y: c.y - 5, width: 1.8, height: 1.8)).fill(with: NSColor.white.withAlphaComponent(0.8 * p.dilate))
+                }
             }
             // Upper lid: sly squint at rest, lower while looking down at the keys or typing hard.
             let restSquint = (spec.squint ?? 0) * (1 - p.happy) * (1 - p.surprise)

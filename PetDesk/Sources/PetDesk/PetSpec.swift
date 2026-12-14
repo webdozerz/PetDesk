@@ -78,8 +78,11 @@ struct PetSpec: Codable, Equatable {
     var softEars: Bool?
     /// A collar in this color with a little bell under the chin.
     var collar: String?
-    /// Cat habits: kneads the keyboard when idle, purrs when petted, slow-blinks at a cursor that rests nearby,
-    /// tilts its head at news, and its pupils widen when the cursor comes close.
+    /// A bow tie in this color under the chin (on the neck for a long-necked pet).
+    var bowTie: String?
+    /// A bow in this color on the head, by the left ear.
+    var hairBow: String?
+    /// Cat habits: kneads the keyboard when idle, purrs when petted, slow-blinks at a cursor that rests nearby.
     var catHabits: Bool?
 
     /// Child proportions for the baby and teen stages (bigger head and eyes, shorter tail); on by default.
@@ -158,7 +161,7 @@ struct StageLook: Codable, Equatable {
 /// A pet the user can pick: drawn in code from a `PetSpec`, or shown from PNG frames.
 struct Pet {
     enum Art { case vector(PetSpec), pixel(PixelSpec), sprite(SpriteSet) }
-    /// Kneads, purrs, slow-blinks and tilts its head (`PetSpec.catHabits`).
+    /// Kneads, purrs and slow-blinks (`PetSpec.catHabits`).
     var catHabits: Bool {
         if case .vector(let spec) = art { return spec.catHabits == true }
         return false
@@ -221,24 +224,28 @@ enum PetLibrary {
                 body: "#D99A5B", belly: "#F6DDB5", inner: "#EFA0A8", outline: "#6B3E1C",
                 eyes: .dot, iris: nil, ears: .round, tail: .stub,
                 muzzle: "#F6DDB5", whiskers: false, cheeks: 1, cheekTufts: false, floppyEar: nil,
-                crookTail: nil, squint: 0, rim: "#F2C08A", keyboard: .wood),
+                crookTail: nil, squint: 0, rim: "#F2C08A", keyboard: .wood,
+                socks: "#F6DDB5", eyeSize: 1.15, bowTie: "#E8506A"),
         PetSpec(id: "zefir", name: String(localized: "Зайка Зефир"),
                 body: "#FBF6F2", belly: "#FFFFFF", inner: "#F7B2C4", outline: "#8F7F78",
                 eyes: .dot, iris: nil, ears: .long, tail: .puff,
                 muzzle: "#FFFFFF", whiskers: true, cheeks: 0.6, cheekTufts: false, floppyEar: true,
-                crookTail: nil, squint: 0, rim: nil, keyboard: .pastel),
+                crookTail: nil, squint: 0, rim: nil, keyboard: .pastel,
+                nose: .heart, eyeSize: 1.15, hairBow: "#F48FB1"),
         PetSpec(id: "ryzhik", name: String(localized: "Лис Рыжик"),
                 body: "#F28A3C", belly: "#FFF4E6", inner: "#FFB8A8", outline: "#6E2E12",
                 eyes: .dot, iris: nil, ears: .pointy, tail: .bushy,
                 muzzle: "#FFF4E6", whiskers: false, cheeks: 0.7, cheekTufts: true, floppyEar: nil,
                 crookTail: nil, squint: 0, rim: "#FFC48A", keyboard: .graphite,
-                muzzleSize: 1.7, earTips: "#4A2A1E", tailTip: "#FFF4E6"),
+                muzzleSize: 1.7, earTips: "#4A2A1E", tailTip: "#FFF4E6",
+                eyeSize: 1.12, softEars: true),
         PetSpec(id: "mochi", name: String(localized: "Шиба Мочи"),
                 body: "#E9A55A", belly: "#FFF1DC", inner: "#F7B2A8", outline: "#6B3A16",
                 eyes: .dot, iris: nil, ears: .pointy, tail: .curl,
                 muzzle: "#FFF1DC", whiskers: false, cheeks: 0.9, cheekTufts: false, floppyEar: nil,
                 crookTail: nil, squint: 0, rim: "#FFD199", keyboard: .cream,
-                nose: .button, muzzleSize: 1.45, brows: "#FFF1DC"),
+                nose: .button, muzzleSize: 1.45, brows: "#FFF1DC",
+                eyeSize: 1.12, softEars: true, collar: "#4AA3DF"),
         PetSpec(id: "kvaka", name: String(localized: "Лягушонок Квака"),
                 body: "#9CC47A", belly: "#F3ECC4", inner: "#C4E2A2", outline: "#3F3524",
                 eyes: .dot, iris: "#2E211B", ears: .none, tail: .none,
@@ -251,14 +258,16 @@ enum PetLibrary {
                 eyes: .dot, iris: nil, ears: .none, tail: .puff,
                 muzzle: nil, whiskers: false, cheeks: 0.3, cheekTufts: false, floppyEar: nil,
                 crookTail: nil, squint: 0, rim: nil, keyboard: .sky,
-                nose: .beak, headWidth: 0.92, wings: true, neck: true),
+                nose: .beak, headWidth: 0.92, wings: true, neck: true,
+                eyeSize: 1.15, bowTie: "#5DA9FF"),
         PetSpec(id: "tosha", name: String(localized: "Енотик Тоша"),
                 body: "#9A97A3", belly: "#E9E6EE", inner: "#D9A7B4", outline: "#3A3640",
                 eyes: .dot, iris: nil, ears: .pointy, tail: .bushy,
                 muzzle: "#F7F5FA", whiskers: true, cheeks: 0.8, cheekTufts: true, floppyEar: nil,
                 crookTail: nil, squint: 0, rim: "#D6D3E0", keyboard: .sky,
                 nose: .button, muzzleSize: 1.35, earTips: "#F2F0F6", tailTip: "#3E3A46",
-                brows: "#F7F5FA", mask: "#3E3A46", tailRings: "#4A4652"),
+                brows: "#F7F5FA", mask: "#3E3A46", tailRings: "#4A4652",
+                eyeSize: 1.08, softEars: true),
     ]
 
     /// Pixel pets are only loaded from the user's folder for now.
