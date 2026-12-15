@@ -6,7 +6,7 @@ A tiny pet that lives on your Mac desktop. It taps along as you type, covers its
 
 <p align="center"><img src="docs/demo.gif" width="312" alt="The cat types along with you, covers its eyes while you enter a password and cheers up when you pet it"></p>
 
-Seven pets to choose from, all drawn in code:
+Nine pets to choose from, all drawn in code:
 
 <table>
   <tr>
@@ -20,6 +20,12 @@ Seven pets to choose from, all drawn in code:
     <td align="center"><img src="docs/pets/kvaka.png" width="140" alt="Kvaka the frog"><br><b>Kvaka</b><br>frog</td>
     <td align="center"><img src="docs/pets/gosha.png" width="140" alt="Gosha the goose"><br><b>Gosha</b><br>goose</td>
     <td align="center"><img src="docs/pets/tosha.png" width="140" alt="Tosha the raccoon"><br><b>Tosha</b><br>raccoon</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/pets/oreshek.png" width="140" alt="Oreshek the hamster"><br><b>Oreshek</b><br>hamster</td>
+    <td></td>
+    <td></td>
+    <td></td>
   </tr>
 </table>
 

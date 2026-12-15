@@ -70,6 +70,10 @@ struct PetSpec: Codable, Equatable {
     var mask: String?
     /// Dark rings across the tail (bushy tail).
     var tailRings: String?
+    /// Puffed cheek pouches in this color, bulging out of the lower head (hamster); they puff up more when happy.
+    var pouches: String?
+    /// Two little front teeth under the mouth (hamster).
+    var teeth: Bool?
     /// Color of the paws ("socks"), when they differ from the body (tuxedo cat).
     var socks: String?
     /// Eye size, 1 = default; bigger eyes also sit a little wider apart.
@@ -268,6 +272,13 @@ enum PetLibrary {
                 nose: .button, muzzleSize: 1.35, earTips: "#F2F0F6", tailTip: "#3E3A46",
                 brows: "#F7F5FA", mask: "#3E3A46", tailRings: "#4A4652",
                 eyeSize: 1.08, softEars: true),
+        PetSpec(id: "oreshek", name: String(localized: "Хомячок Орешек"),
+                body: "#F2B266", belly: "#FFF7EA", inner: "#F7A9B6", outline: "#6E3F1E",
+                eyes: .dot, iris: nil, ears: .round, tail: .none,
+                muzzle: "#FFF7EA", whiskers: true, cheeks: 1, cheekTufts: false, floppyEar: nil,
+                crookTail: nil, squint: 0, rim: "#FFD39C", keyboard: .cream,
+                nose: .heart, muzzleSize: 1.2, pouches: "#FFF7EA", teeth: true,
+                eyeSize: 1.18),
     ]
 
     /// Pixel pets are only loaded from the user's folder for now.

@@ -319,16 +319,25 @@ struct VectorPet {
         return path
     }
 
-    /// The head outline; a frog's eye bumps join it into one shape.
+    /// The head outline; a frog's eye bumps or a hamster's cheek pouches join it into one shape.
     private var silhouette: NSBezierPath {
-        guard bumps else { return headPath }
+        guard bumps || spec.pouches != nil else { return headPath }
         var shape = headPath.cgPath
         for side in [-1.0, 1.0] as [CGFloat] {
-            shape = shape.union(CGPath(ellipseIn: bumpRect(side), transform: nil))
+            if bumps { shape = shape.union(CGPath(ellipseIn: bumpRect(side), transform: nil)) }
+            if spec.pouches != nil { shape = shape.union(CGPath(ellipseIn: pouchRect(side), transform: nil)) }
         }
         let path = NSBezierPath(cgPath: shape)
         path.lineJoinStyle = .round
         return path
+    }
+
+    /// A cheek pouch on the lower side of the head; it puffs up when the pet is happy.
+    private func pouchRect(_ side: CGFloat) -> CGRect {
+        let puff = 1 + 0.08 * p.happy
+        let w = 34 * puff, h = 30 * puff
+        let c = CGPoint(x: hx + side * (36 + 2 * p.happy), y: hy + 19)
+        return CGRect(x: c.x - w / 2, y: c.y - h / 2, width: w, height: h)
     }
 
     private func bumpRect(_ side: CGFloat) -> CGRect {
@@ -344,6 +353,14 @@ struct VectorPet {
             NSBezierPath(ovalIn: CGRect(x: hx - 36, y: hy - 35, width: 38, height: 16))
                 .fill(with: NSColor.white.withAlphaComponent(isDark ? 0.06 : 0.18))
             if let mask = spec.mask.map(NSColor.init(hex:)) { maskPath.fill(with: mask) }
+            if let pouch = spec.pouches.map(NSColor.init(hex:)) {
+                for side in [-1.0, 1.0] as [CGFloat] {
+                    let rect = pouchRect(side)
+                    clipped(to: NSBezierPath(ovalIn: rect)) {
+                        verticalGradient(rect, [pouch, pouch, pouch.blended(withFraction: 0.12, of: shade) ?? pouch], [0, 0.55, 1])
+                    }
+                }
+            }
             if let stripes = spec.stripes.map(NSColor.init(hex:)) {
                 for i in -1...1 {
                     let x = hx + CGFloat(i) * 8
@@ -780,6 +797,7 @@ struct VectorPet {
             clipped(to: mouth) {
                 let t: CGFloat = grin ? 8 : 5
                 NSBezierPath(ovalIn: CGRect(x: hx - t, y: my + open * 0.35, width: t * 2, height: t * 1.6)).fill(with: NSColor(hex: "#FF8FA3"))
+                drawTeeth(at: my - 1.5, color: mouthColor)
             }
             stroke(mouth, mouthColor, 1.6)
         } else if grin {
@@ -804,7 +822,29 @@ struct VectorPet {
                 mouth.curve(to: CGPoint(x: hx + 8, y: my - 1), controlPoint1: CGPoint(x: hx + 1, y: my + 2), controlPoint2: CGPoint(x: hx + 6, y: my + 3))
             }
             stroke(mouth, mouthColor, 1.7)
+            // Over the mouth line, hanging from where its two halves meet.
+            drawTeeth(at: my - 1.6, color: mouthColor)
         }
+    }
+
+    /// Two little front teeth hanging from the middle of the mouth (hamster).
+    private func drawTeeth(at top: CGFloat, color: NSColor) {
+        guard spec.teeth == true else { return }
+        // Square at the top, rounded at the bottom edge.
+        let w: CGFloat = 5.6, h: CGFloat = 4.4, r: CGFloat = 1.6
+        let teeth = NSBezierPath()
+        teeth.move(to: CGPoint(x: hx - w / 2, y: top))
+        teeth.line(to: CGPoint(x: hx - w / 2, y: top + h - r))
+        teeth.curve(to: CGPoint(x: hx - w / 2 + r, y: top + h), controlPoint1: CGPoint(x: hx - w / 2, y: top + h), controlPoint2: CGPoint(x: hx - w / 2, y: top + h))
+        teeth.line(to: CGPoint(x: hx + w / 2 - r, y: top + h))
+        teeth.curve(to: CGPoint(x: hx + w / 2, y: top + h - r), controlPoint1: CGPoint(x: hx + w / 2, y: top + h), controlPoint2: CGPoint(x: hx + w / 2, y: top + h))
+        teeth.line(to: CGPoint(x: hx + w / 2, y: top))
+        teeth.close()
+        fillStroke(teeth, .white, color.withAlphaComponent(0.85), width: 1)
+        let gap = NSBezierPath()
+        gap.move(to: CGPoint(x: hx, y: top + 1))
+        gap.line(to: CGPoint(x: hx, y: top + h - 0.6))
+        stroke(gap, color.withAlphaComponent(0.6), 0.8)
     }
 
     /// A cheeky open smile with a tongue; concentrating, the tongue pokes out of one corner.

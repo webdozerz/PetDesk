@@ -628,6 +628,16 @@
         }
       }
     },
+    "Хомячок Орешек": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oreshek the Hamster"
+          }
+        }
+      }
+    },
     "Завтра Новый год!": {
       "localizations": {
         "en": {

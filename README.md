@@ -6,7 +6,7 @@
 
 <p align="center"><img src="docs/demo.gif" width="312" alt="Котик печатает вместе с вами, закрывает глаза лапами при вводе пароля и радуется, когда его гладят"></p>
 
-Семь питомцев на выбор, все нарисованы кодом:
+Девять питомцев на выбор, все нарисованы кодом:
 
 <table>
   <tr>
@@ -20,6 +20,12 @@
     <td align="center"><img src="docs/pets/kvaka.png" width="140" alt="Лягушонок Квака"><br><b>Квака</b><br>лягушонок</td>
     <td align="center"><img src="docs/pets/gosha.png" width="140" alt="Гусь Гоша"><br><b>Гоша</b><br>гусь</td>
     <td align="center"><img src="docs/pets/tosha.png" width="140" alt="Енотик Тоша"><br><b>Тоша</b><br>енотик</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/pets/oreshek.png" width="140" alt="Хомячок Орешек"><br><b>Орешек</b><br>хомячок</td>
+    <td></td>
+    <td></td>
+    <td></td>
   </tr>
 </table>
 
