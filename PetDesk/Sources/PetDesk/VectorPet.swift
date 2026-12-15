@@ -994,32 +994,33 @@ struct VectorPet {
                 }
                 continue
             }
-            let shoulder = CGPoint(x: 80 + side * 29, y: 95 + p.breath * 0.5)
+            // Short arms from the sides of the body; raised to the eyes, the shoulder moves up with them.
+            let shoulder = CGPoint(x: 80 + side * 31, y: lerp(104, 97, c) + p.breath * 0.5)
             let restOnKeys = CGPoint(x: 80 + side * 23, y: 117 + press * 3.5)
             let rest = CGPoint(x: lerp(restOnKeys.x, Self.offerPaw.x, o), y: lerp(restOnKeys.y, Self.offerPaw.y, o))
             let eyePos = eyeCenter(side)
             let eye = CGPoint(x: eyePos.x - side, y: eyePos.y + 1)
             let center = CGPoint(x: lerp(rest.x, eye.x, c), y: lerp(rest.y, eye.y, c))
 
-            let arm = NSBezierPath()
-            arm.move(to: shoulder)
-            arm.curve(to: center,
-                      controlPoint1: CGPoint(x: shoulder.x + side * lerp(4, 16, c), y: lerp((shoulder.y + center.y) / 2, shoulder.y + 6, c)),
-                      controlPoint2: CGPoint(x: center.x + side * lerp(2, 10, c), y: lerp(center.y - 4, center.y + 10, c)))
-            arm.lineCapStyle = .round
-            arm.lineWidth = 15.5
-            line.setStroke(); arm.stroke()
-            arm.lineWidth = 11.5
-            body.setStroke(); arm.stroke()
+            // A soft arm that narrows from the shoulder to the wrist. Its edge is a fur fold in a darker
+            // shade rather than an ink line, so the arm stays part of the body and only the paw stands out.
+            let arm = taperedPath(shoulder,
+                                  CGPoint(x: shoulder.x + side * lerp(4, 16, c), y: lerp((shoulder.y + center.y) / 2, shoulder.y + 6, c)),
+                                  CGPoint(x: center.x + side * lerp(2, 10, c), y: lerp(center.y - 4, center.y + 10, c)),
+                                  center, from: 9.5, to: 6.5)
+            clipped(to: arm) {
+                verticalGradient(arm.bounds, [light, body, body.blended(withFraction: 0.1, of: shade) ?? body], [0, 0.4, 1])
+            }
+            stroke(arm, fold, 1.7)
             // Blend the shoulder into the body instead of showing a round arm end.
-            NSBezierPath(ovalIn: CGRect(x: shoulder.x - 7, y: shoulder.y - 7, width: 14, height: 14)).fill(with: body)
+            NSBezierPath(ovalIn: CGRect(x: shoulder.x - 9, y: shoulder.y - 9, width: 18, height: 18)).fill(with: body)
             // The paw closes over the file it holds.
             if side > 0 && holds { drawHeldFile() }
 
             let w = lerp(23 + press * 3, 30, c) - 3 * o
             let h = lerp(15 - press * 3, 27, c) + 2 * o
             let rect = CGRect(x: center.x - w / 2, y: center.y - h / 2, width: w, height: h)
-            fillStroke(NSBezierPath(ovalIn: rect), spec.socks.map(NSColor.init(hex:)) ?? body, line, width: 2.2)
+            fillStroke(NSBezierPath(ovalIn: rect), pawColor, line, width: 2.2)
             if c < 0.5 {
                 // Toe beans peeking from the top of the paw.
                 for i in -1...1 {
@@ -1037,6 +1038,49 @@ struct VectorPet {
                 }
             }
         }
+    }
+
+    /// The edge of an arm against the body: the outline color softened toward the fur.
+    private var fold: NSColor {
+        isDark ? (line.blended(withFraction: 0.35, of: body) ?? line) : (line.blended(withFraction: 0.6, of: body) ?? line)
+    }
+
+    /// Paws are a little lighter than the fur, so they read as paws; socks set their own color.
+    private var pawColor: NSColor {
+        if let socks = spec.socks { return NSColor(hex: socks) }
+        return body.blended(withFraction: isDark ? 0.12 : 0.3, of: lightBelly ? belly : .white) ?? body
+    }
+
+    /// A closed shape along a cubic curve whose width goes from `from` to `to` (half-widths), with round ends.
+    private func taperedPath(_ p0: CGPoint, _ p1: CGPoint, _ p2: CGPoint, _ p3: CGPoint, from w0: CGFloat, to w1: CGFloat) -> NSBezierPath {
+        func point(_ t: CGFloat) -> CGPoint {
+            let u = 1 - t
+            let a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t
+            return CGPoint(x: a * p0.x + b * p1.x + c * p2.x + d * p3.x, y: a * p0.y + b * p1.y + c * p2.y + d * p3.y)
+        }
+        let steps = 24
+        var left: [CGPoint] = [], right: [CGPoint] = []
+        for i in 0...steps {
+            let t = CGFloat(i) / CGFloat(steps)
+            let a = point(max(0, t - 0.01)), b = point(min(1, t + 0.01)), m = point(t)
+            let len = max(hypot(b.x - a.x, b.y - a.y), 0.0001)
+            let n = CGPoint(x: -(b.y - a.y) / len, y: (b.x - a.x) / len)
+            // Slightly fuller in the middle, like a forearm.
+            let w = lerp(w0, w1, t) * (1 + 0.08 * sin(t * .pi))
+            left.append(CGPoint(x: m.x + n.x * w, y: m.y + n.y * w))
+            right.append(CGPoint(x: m.x - n.x * w, y: m.y - n.y * w))
+        }
+        var shape = CGMutablePath()
+        shape.move(to: left[0])
+        for pt in left.dropFirst() { shape.addLine(to: pt) }
+        for pt in right.reversed() { shape.addLine(to: pt) }
+        shape.closeSubpath()
+        var joined: CGPath = shape
+        joined = joined.union(CGPath(ellipseIn: CGRect(x: p0.x - w0, y: p0.y - w0, width: w0 * 2, height: w0 * 2), transform: nil))
+        joined = joined.union(CGPath(ellipseIn: CGRect(x: p3.x - w1, y: p3.y - w1, width: w1 * 2, height: w1 * 2), transform: nil))
+        let path = NSBezierPath(cgPath: joined)
+        path.lineJoinStyle = .round
+        return path
     }
 
     /// Frog: a puffy sleeve (the hoodie's, if any) ending in a cuff, and a little hand
