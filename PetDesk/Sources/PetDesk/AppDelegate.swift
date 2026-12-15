@@ -243,7 +243,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
             window.setFrameOrigin(CGPoint(x: v.maxX - window.frame.width - 24, y: v.minY + 12))
         }
         if !window.isVisible {
-            window.orderFrontRegardless()
+            showPet()
             defaults.set(false, forKey: Key.hidden)
         }
         brain.summoned()
@@ -788,8 +788,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
     }
 
     @objc private func toggleVisible() {
-        if window.isVisible { window.orderOut(nil) } else { window.orderFrontRegardless() }
+        if window.isVisible { window.orderOut(nil) } else { showPet() }
         defaults.set(!window.isVisible, forKey: Key.hidden)
+    }
+
+    /// Brings the hidden pet back on the Space you are looking at. A stationary window ordered in again
+    /// over a full-screen app can stay off screen until the next Space switch, so it joins the current
+    /// Space as an ordinary window first and becomes stationary again once it is on screen.
+    private func showPet() {
+        let behavior = window.collectionBehavior
+        window.collectionBehavior = behavior.subtracting(.stationary).union(.moveToActiveSpace).subtracting(.canJoinAllSpaces)
+        window.orderFrontRegardless()
+        window.collectionBehavior = behavior
+        view.needsDisplay = true
+        window.displayIfNeeded()
     }
 
     @objc private func quit() {
