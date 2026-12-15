@@ -4,6 +4,20 @@
 
 Each version's section becomes the GitHub release text and the update window in the app: Russian first, then English.
 
+## 1.3.0 — 2026-12-15
+
+- Новый питомец — хомячок Орешек: золотистый, с пухлыми защёчными мешками, которые раздуваются от радости, и двумя передними зубками.
+- У питомцев новые лапки: короткие и мягкие, растут из боков и не выглядят приклеенными, а ладошки чуть светлее шерсти.
+- Спрятанный питомец снова появляется на текущем рабочем столе, даже поверх приложения на весь экран.
+- В своих питомцах можно задать защёчные мешки (`pouches`) и передние зубки (`teeth`).
+
+**English**
+
+- A new pet: Oreshek the hamster, golden, with chubby cheek pouches that puff up when happy and two front teeth.
+- The pets have new arms: short and soft, growing from the sides instead of looking stuck on, with paws a little lighter than the fur.
+- A hidden pet shows up again on the current Space, even over a full-screen app.
+- Your own pets can have cheek pouches (`pouches`) and front teeth (`teeth`).
+
 ## 1.2.0 — 2026-12-14
 
 - Котик Уголёк стал милее: белые мордочка, грудка и лапки, нос-сердечко, ошейник с колокольчиком, глаза побольше и мягкие уши.
