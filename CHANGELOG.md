@@ -4,6 +4,14 @@
 
 Each version's section becomes the GitHub release text and the update window in the app: Russian first, then English.
 
+## 1.3.1 — 2026-12-16
+
+- Исправлено мигание питомца после того, как ноутбук закрыли и открыли: цвета больше не скачут между двумя оттенками.
+
+**English**
+
+- Fixed the pet flickering after the laptop was closed and opened: its colors no longer jump between two shades.
+
 ## 1.3.0 — 2026-12-15
 
 - Новый питомец — хомячок Орешек: золотистый, с пухлыми защёчными мешками, которые раздуваются от радости, и двумя передними зубками.
