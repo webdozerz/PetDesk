@@ -52,6 +52,7 @@ final class PetView: NSView, NSDraggingSource {
         self.brain = brain
         brain.catHabits = pet.catHabits
         super.init(frame: CGRect(origin: .zero, size: PetRenderer.stage))
+        wantsLayer = true
         let timer = Timer(timeInterval: 1.0 / 30, repeats: true) { [weak self] _ in self?.tick() }
         RunLoop.main.add(timer, forMode: .common)
         self.timer = timer
@@ -82,12 +83,34 @@ final class PetView: NSView, NSDraggingSource {
 
     private var scale: CGFloat { bounds.width / PetRenderer.stage.width }
 
-    override func draw(_ dirtyRect: NSRect) {
-        let t = NSAffineTransform()
-        t.scale(by: scale)
-        t.translateX(by: PetRenderer.margin.side, yBy: PetRenderer.margin.top)
-        t.concat()
+    override var wantsUpdateLayer: Bool { true }
+
+    /// Every frame is a new image that carries its own color space. The view's reusable backing buffers can keep
+    /// the color space of a display that went away during sleep, and the pet then flickers between two shades.
+    override func updateLayer() {
+        guard let layer, let image = renderFrame() else { return }
+        layer.contents = image
+    }
+
+    private func renderFrame() -> CGImage? {
+        let pixels = convertToBacking(bounds).size
+        // The screen's own space saves a conversion of every frame; sRGB while there is no screen.
+        let screenSpace = window?.screen?.colorSpace?.cgColorSpace
+        guard bounds.width > 0, bounds.height > 0,
+              let space = screenSpace?.model == .rgb ? screenSpace : CGColorSpace(name: CGColorSpace.sRGB),
+              let cg = CGContext(data: nil, width: Int(pixels.width.rounded(.up)), height: Int(pixels.height.rounded(.up)),
+                                 bitsPerComponent: 8, bytesPerRow: 0, space: space,
+                                 bitmapInfo: CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue)
+        else { return nil }
+        // Top-left origin, in pet canvas units.
+        cg.translateBy(x: 0, y: CGFloat(cg.height))
+        cg.scaleBy(x: CGFloat(cg.width) / PetRenderer.stage.width, y: -CGFloat(cg.height) / PetRenderer.stage.height)
+        cg.translateBy(x: PetRenderer.margin.side, y: PetRenderer.margin.top)
+        NSGraphicsContext.saveGraphicsState()
+        defer { NSGraphicsContext.restoreGraphicsState() }
+        NSGraphicsContext.current = NSGraphicsContext(cgContext: cg, flipped: true)
         PetRenderer.drawScene(pet, pose: pose)
+        return cg.makeImage()
     }
 
     /// The pet itself, without the effect margins (window coordinates, y up).
